@@ -119,7 +119,7 @@ for (const t of ['esc', ...PROJEKTE.map(p => p.taste), 'd20']) {
   b.addEventListener('click', () => t === 'esc' ? begruessung() : t === 'd20' ? wuerfeln() : zeige(finde(t)));
   $('touchbar').append(b);
 }
-$('tasten').innerHTML = ['QWERTZUIOPÜ', 'ASDFGHJKLÖÄ', 'YXCVBNM,.-']
+$('tasten').innerHTML = ['QWERTYUIOP[]', "ASDFGHJKL;'", 'ZXCVBNM,./']
   .map(r => '<div>' + '<span class="g"></span>' + [...r].map(z => `<span>${z}</span>`).join('') + '<span class="g"></span></div>').join('');
 
 /* Nadeldrucker: druckt beim ersten Hinscrollen und auf Knopfdruck */
