@@ -178,6 +178,11 @@ const dash = (name, bild, los) => {
 dash('Terminal', TERMINAL, () => fenster(true));
 for (const p of PROJEKTE) dash(p.name, p.bild ? `<img src="${p.bild}" alt="">` : SCHILD, () => zeige(p));
 
+/* Navigation: ganz oben durchsichtig, beim Scrollen mit dunklem Grund */
+const navi = () => document.querySelector('nav').classList.toggle('oben', scrollY < 8);
+addEventListener('scroll', navi, { passive: true });
+navi();
+
 /* Sprache */
 const alles = () => { liste(); begruessung(); spruch(); uhr() };
 $('sprache').addEventListener('click', () => {

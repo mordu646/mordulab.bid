@@ -22,13 +22,16 @@ header,section{position:relative;padding:0 max(5vw,18px,calc((100vw - 1120px)/2)
 section{padding-block:clamp(64px,9vw,120px)}
 
 nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:0 26px;padding:4px max(5vw,18px,calc((100vw - 1120px)/2));background:#000000b8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav{transition:background .25s}
+nav.oben{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 nav a,nav button{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#d2d2d7;text-decoration:none}
 nav a:hover,nav button:hover{color:#fff}
 nav .marke{margin-right:auto;font-weight:700;color:#fff}
 nav button{padding:0;border:0;background:none}
 
 /* Erste Ansicht: Logo, Laptop, Lichtschein */
-header{padding-top:clamp(22px,4vh,44px);padding-bottom:clamp(40px,6vw,80px);overflow:hidden;isolation:isolate}
+/* Der Kopf reicht unter die Navigation, damit der Lichtschein oben keine Kante hat */
+header{margin-top:-52px;padding-top:calc(52px + clamp(22px,4vh,44px));padding-bottom:clamp(40px,6vw,80px);overflow:hidden;isolation:isolate}
 #logo{position:relative;z-index:1}
 #falter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #logo svg{display:block;width:min(100%,330px);margin:auto;overflow:visible}
@@ -36,10 +39,10 @@ header{padding-top:clamp(22px,4vh,44px);padding-bottom:clamp(40px,6vw,80px);over
 #logo rect:hover{fill:var(--bernstein);transform:scale(.55) rotate(45deg);transition-duration:0s}
 .intro{position:relative;z-index:1;color:#c7c7cc;max-width:62ch;margin:18px auto 0;font-size:18px;text-align:center;text-wrap:balance}
 .buehne{position:relative;max-width:880px;margin:30px auto 0}
-.schein{position:absolute;z-index:-1;inset:-46% -34% -16%;background:
-  radial-gradient(34% 38% at 27% 55%,#ff9d3dab,#ff9d3d00),
-  radial-gradient(34% 42% at 51% 48%,#ff4f6d8c,#ff4f6d00),
-  radial-gradient(34% 40% at 74% 57%,#7a45ffb0,#7a45ff00);
+.schein{position:absolute;z-index:-1;inset:-46% -70% -16%;background:
+  radial-gradient(23.8% 38% at 33.9% 55%,#ff9d3dab,#ff9d3d42 50%,#ff9d3d14 76%,#ff9d3d00),
+  radial-gradient(23.8% 42% at 50.7% 48%,#ff4f6d8c,#ff4f6d42 50%,#ff4f6d14 76%,#ff4f6d00),
+  radial-gradient(23.8% 40% at 66.8% 57%,#7a45ffb0,#7a45ff42 50%,#7a45ff14 76%,#7a45ff00);
   animation:atmen 14s ease-in-out infinite alternate}
 @keyframes atmen{from{transform:translateX(-3%) scale(.97);opacity:.8}to{transform:translateX(3%) scale(1.05);opacity:1}}
 .links{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:12px}
