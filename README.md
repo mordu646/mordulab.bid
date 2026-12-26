@@ -21,6 +21,9 @@ python3 -m http.server
 | `404.html` | The page for wrong addresses |
 | `style.css` | The look |
 | `app.js` | Terminal, Touch Bar, d20, printer and moths |
+| `stempel.sh` | Stamps versions onto the links to `style.css` and `app.js` |
+
+After changing `style.css` or `app.js`, run `./stempel.sh` before committing. It adds a content hash to the file links, so browsers never mix a new page with an old cached file.
 
 ## License
 

@@ -21,6 +21,9 @@ python3 -m http.server
 | `404.html` | Die Seite für falsche Adressen |
 | `style.css` | Das Aussehen |
 | `app.js` | Terminal, Touch Bar, d20, Drucker und Falter |
+| `stempel.sh` | Setzt Versionen an die Verweise auf `style.css` und `app.js` |
+
+Nach Änderungen an `style.css` oder `app.js` vor dem Commit `./stempel.sh` ausführen. Das Skript hängt eine Kennung aus dem Dateiinhalt an die Verweise, damit Browser keine neue Seite mit einer alten Datei aus dem Cache mischen.
 
 ## Lizenz
 
