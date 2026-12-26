@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>404</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script>
+{ let l; try { l = localStorage.getItem('sprache') } catch {}
+  document.documentElement.lang = l || (/^de/.test(navigator.language) ? 'de' : 'en') }
+</script>
+</head>
+<body>
+<nav>
+  <a class="marke" href="/">mordu</a>
+  <button id="sprache" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button>
+</nav>
+
+<main id="wuerfel" class="verirrt">
+  <button id="w20" type="button" aria-label="1, d20">
+    <svg viewBox="-100 -112 200 224" aria-hidden="true"><g stroke="#ffffff40" stroke-width="1.5" stroke-linejoin="round"><polygon points="0,-58 52,32 -52,32" fill="#f0643f"/><polygon points="0,-58 0,-106 -92,-53" fill="#ffc46b"/><polygon points="0,-58 0,-106 92,-53" fill="#ff9f4d"/><polygon points="0,-58 -92,-53 -52,32" fill="#ff8b4a"/><polygon points="0,-58 92,-53 52,32" fill="#d94a5c"/><polygon points="-52,32 -92,-53 -92,53" fill="#e2583f"/><polygon points="52,32 92,-53 92,53" fill="#8f3a9e"/><polygon points="-52,32 -92,53 0,106" fill="#b03a56"/><polygon points="52,32 92,53 0,106" fill="#5f34b8"/><polygon points="52,32 -52,32 0,106" fill="#a53a7a"/></g><text id="zahl" y="14" text-anchor="middle">1</text></svg>
+  </button>
+  <h1 id="spruch"><span lang="de">404. Orientierungswurf verpatzt.</span><span lang="en">404. Navigation check failed.</span></h1>
+  <p class="unter" lang="de">Du hast eine 1 gewürfelt, und diese Seite gibt es nicht.</p>
+  <p class="unter" lang="en">You rolled a 1, and this page does not exist.</p>
+  <div class="wege"><a class="knopf" href="/"><span lang="de">Zurück zur Startseite</span><span lang="en">Back to the home page</span></a></div>
+</main>
+<script>
+{
+  document.getElementById('sprache').addEventListener('click', () => {
+    const l = document.documentElement.lang = document.documentElement.lang === 'de' ? 'en' : 'de';
+    try { localStorage.setItem('sprache', l) } catch {}
+  });
+  const w = document.getElementById('w20'), z = document.getElementById('zahl');
+  w.addEventListener('click', () => {
+    if (w.classList.contains('rollt')) return;
+    w.classList.add('rollt');
+    const f = setInterval(() => z.textContent = 2 + Math.floor(Math.random() * 19), 80);
+    setTimeout(() => { clearInterval(f); z.textContent = 1; w.classList.remove('rollt') }, 900);
+  });
+}
+</script>
+</body>
+</html>

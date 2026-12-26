@@ -16,8 +16,9 @@ python3 -m http.server
 
 | Datei | Was drinsteht |
 |---|---|
-| `projekte.js` | Die Projekte. Ein neuer Eintrag ergibt eine Karte, eine Taste in der Touch Bar und ein Symbol im Dock |
-| `index.html` | Alle anderen Texte, auf Deutsch und Englisch |
+| `index.html` | Alle Texte auf Deutsch und Englisch, auch die Projekte. Eine neue Projektkarte ergibt auch eine Taste in der Touch Bar und ein Symbol im Dock |
+| `datenschutz.html` | Datenschutz und Haftung |
+| `404.html` | Die Seite für falsche Adressen |
 | `style.css` | Das Aussehen |
 | `app.js` | Terminal, Touch Bar, d20, Drucker und Falter |
 

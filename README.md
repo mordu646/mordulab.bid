@@ -16,8 +16,9 @@ python3 -m http.server
 
 | File | What it holds |
 |---|---|
-| `projekte.js` | The projects. A new entry adds a card, a Touch Bar key and a dock icon |
-| `index.html` | All other text, in German and English |
+| `index.html` | All text in German and English, including the projects. A new project card also adds a Touch Bar key and a dock icon |
+| `datenschutz.html` | Privacy and liability |
+| `404.html` | The page for wrong addresses |
 | `style.css` | The look |
 | `app.js` | Terminal, Touch Bar, d20, printer and moths |
 

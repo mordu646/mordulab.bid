@@ -8,7 +8,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://mordulab.bid/">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath fill='%230e1a2b' d='M0 0h9v9H0z'/%3E%3Cpath fill='%23ffb454' d='M2 1h1v7H2zM6 1h1v7H6zM3 2h1v1H3zM5 2h1v1H5zM4 3h1v2H4z'/%3E%3C/svg%3E">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mordulab.bid/">
+<meta property="og:title" content="mordu">
+<meta property="og:description" content="Kleine Desktop-Tools für Fedora, ein digitaler Pen-&amp;-Paper-Tisch und ein Wiki über Spiele und Hardware bis 2005.">
+<meta property="og:image" content="https://mordulab.bid/img/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein MacBook mit GNOME-Desktop vor farbigem Lichtschein, darüber mordu in Pixelschrift">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script>
 // Sprache vor dem ersten Zeichnen festlegen, damit nichts umspringt
@@ -70,6 +84,7 @@
     <a href="https://wiki.mordulab.bid">Wiki</a>
     <a href="https://copr.fedorainfracloud.org/coprs/mordu/">COPR</a>
   </p>
+  <button id="bewegung" type="button" aria-pressed="false" hidden><span lang="de">Bewegung anhalten</span><span lang="en">Pause motion</span></button>
 </header>
 
 <main>
@@ -78,8 +93,64 @@
     <h2 lang="en">Tools for Fedora and Linux</h2>
     <p class="unter" lang="de">Inoffizielle Community-Projekte, von mir gebaut und gepackt.</p>
     <p class="unter" lang="en">Unofficial community projects, built and packaged by me.</p>
-    <div id="liste" class="karten"></div>
-    <noscript><p>Alle Projekte findest du auf <a href="https://github.com/mordu646">GitHub</a>.</p></noscript>
+    <!-- Neues Projekt: einen Block kopieren und anpassen. Touch Bar, Dock und Terminal lesen die Karten hier aus.
+         data-taste ist die Beschriftung in der Touch Bar, data-copr der Paketname, falls es ein COPR gibt. -->
+    <div id="liste" class="karten">
+      <div class="projekt" data-taste="claude" data-copr="claude-manager">
+        <img src="img/claude.svg" alt="" width="60" height="60">
+        <div>
+          <h3><a lang="de" href="https://github.com/mordu646/claude-desktop-rpm/blob/main/README.de.md">Claude Manager</a><a lang="en" href="https://github.com/mordu646/claude-desktop-rpm">Claude Manager</a></h3>
+          <p lang="de">Installiert, aktualisiert und entfernt Claude Desktop, gebaut aus dem offiziellen .deb von Anthropic.</p>
+          <p lang="en">Installs, updates and removes Claude Desktop, built from Anthropic’s official .deb.</p>
+        </div>
+        <div class="kopie"><code>sudo dnf copr enable mordu/claude-manager<br>sudo dnf install claude-manager</code></div>
+      </div>
+      <div class="projekt" data-taste="rename" data-copr="ar-manager">
+        <img src="img/ar.svg" alt="" width="60" height="60">
+        <div>
+          <h3><a lang="de" href="https://github.com/mordu646/advancedrenamer-rpm/blob/main/README.de.md">AR Manager</a><a lang="en" href="https://github.com/mordu646/advancedrenamer-rpm">AR Manager</a></h3>
+          <p lang="de">Installiert, aktualisiert und entfernt Advanced Renamer unter Fedora.</p>
+          <p lang="en">Installs, updates and removes Advanced Renamer on Fedora.</p>
+        </div>
+        <div class="kopie"><code>sudo dnf copr enable mordu/ar-manager<br>sudo dnf install ar-manager</code></div>
+      </div>
+      <div class="projekt" data-taste="disk" data-copr="open-diskinfo">
+        <img src="img/disk.png" alt="" width="60" height="60">
+        <div>
+          <h3><a lang="de" href="https://github.com/mordu646/open-diskinfo/blob/main/README.de.md">Open DiskInfo</a><a lang="en" href="https://github.com/mordu646/open-diskinfo">Open DiskInfo</a></h3>
+          <p lang="de">Zeigt, wie es deinen Laufwerken geht, mit S.M.A.R.T.- und NVMe-Daten im Stil von CrystalDiskInfo. Ein Port von LinDiskInfo von PacmanicS.</p>
+          <p lang="en">Shows how your drives are doing, with S.M.A.R.T. and NVMe data in the style of CrystalDiskInfo. A port of LinDiskInfo by PacmanicS.</p>
+        </div>
+        <div class="kopie"><code>sudo dnf copr enable mordu/open-diskinfo<br>sudo dnf install open-diskinfo</code></div>
+      </div>
+      <div class="projekt" data-taste="touch bar" data-copr="dfr-creator">
+        <img src="img/dfr.svg" alt="" width="60" height="60">
+        <div>
+          <h3><a lang="de" href="https://github.com/mordu646/dfr-creator/blob/main/README.de.md">DFR Creator</a><a lang="en" href="https://github.com/mordu646/dfr-creator">DFR Creator</a></h3>
+          <p lang="de">Erstellt Icons und bearbeitet das Layout der MacBook-Touch-Bar unter Linux.</p>
+          <p lang="en">Creates icons and edits the layout of the MacBook Touch Bar on Linux.</p>
+        </div>
+        <div class="kopie"><code>sudo dnf copr enable mordu/dfr-creator<br>sudo dnf install dfr-creator</code></div>
+      </div>
+      <div class="projekt" data-taste="guard">
+        <img src="img/waechter.svg" alt="" width="60" height="60">
+        <div>
+          <h3><a lang="de" href="https://github.com/mordu646/desktop-waechter/blob/main/README.de.md">Desktop-Wächter</a><a lang="en" href="https://github.com/mordu646/desktop-waechter">Desktop-Wächter</a><small>Beta</small></h3>
+          <p lang="de">Lässt Claude Code einzelne GNOME-Apps bedienen, nur mit deiner Freigabe und mit Not-Aus.</p>
+          <p lang="en">Lets Claude Code use individual GNOME apps, only with your approval and with an emergency stop.</p>
+        </div>
+        <div><a class="quelle" lang="de" href="https://github.com/mordu646/desktop-waechter/blob/main/README.de.md#installation">Installation aus dem Quellcode</a><a class="quelle" lang="en" href="https://github.com/mordu646/desktop-waechter#install">Install from source</a></div>
+      </div>
+      <div class="projekt" data-taste="servers">
+        <img src="img/kleeblatt.svg" alt="" width="60" height="60">
+        <div>
+          <h3><a lang="de" href="https://github.com/mordu646/kleeblatt/blob/main/README.de.md">Kleeblatt</a><a lang="en" href="https://github.com/mordu646/kleeblatt">Kleeblatt</a><small lang="de">Prototyp</small><small lang="en">Prototype</small></h3>
+          <p lang="de">Behält eine Handvoll Debian- und Ubuntu-Server im Blick, hält sie aktuell und sichert ihre Ordner. Ganz normales SSH, kein Agent.</p>
+          <p lang="en">Keeps an eye on a handful of Debian and Ubuntu servers, updates them and backs up their folders. Plain SSH, no agent.</p>
+        </div>
+        <div><a class="quelle" lang="de" href="https://github.com/mordu646/kleeblatt/blob/main/README.de.md#installation">Installation aus dem Quellcode</a><a class="quelle" lang="en" href="https://github.com/mordu646/kleeblatt#install">Install from source</a></div>
+      </div>
+    </div>
   </section>
 
   <section id="ueber">
@@ -127,7 +198,7 @@
   </section>
 
   <section id="wuerfel">
-    <button id="w20" type="button" aria-label="d20">
+    <button id="w20" type="button" aria-label="20, d20 würfeln">
       <svg viewBox="-100 -112 200 224" aria-hidden="true">
         <g id="flaechen" stroke-width="1.5" stroke-linejoin="round"></g>
         <text id="zahl" y="14" text-anchor="middle">20</text>
@@ -178,10 +249,10 @@
 <footer>
   <span>by <b>mordu</b></span>
   <span><span lang="de">Hintergrundbild im Laptop:</span><span lang="en">Wallpaper on the laptop:</span> <a href="https://packages.fedoraproject.org/pkgs/f42-backgrounds/f42-backgrounds/">Fedora 42</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  <a href="datenschutz.html"><span lang="de">Datenschutz und Haftung</span><span lang="en">Privacy and liability</span></a>
   <a href="https://wiki.mordulab.bid">wiki.mordulab.bid</a>
 </footer>
 
-<script src="projekte.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

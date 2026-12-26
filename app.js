@@ -8,8 +8,18 @@ const el = (tag, attr = {}, ...kinder) => {
   e.append(...kinder);
   return e;
 };
-const wort = w => typeof w === 'object' ? w[spr()] : w;
 const coprSeite = p => 'https://copr.fedorainfracloud.org/coprs/mordu/' + p.copr + '/';
+
+/* Die Projekte stehen als Karten in index.html */
+const PROJEKTE = [...document.querySelectorAll('.projekt')].map(karte => {
+  const je = (wahl, was) => Object.fromEntries(['de', 'en'].map(l => [l, was(karte.querySelector(`${wahl}[lang=${l}]`))]));
+  return {
+    karte, taste: karte.dataset.taste, copr: karte.dataset.copr,
+    name: karte.querySelector('h3 a').textContent,
+    bild: karte.querySelector('img').getAttribute('src'),
+    link: je('h3 a', a => a.href), text: je('p', p => p.textContent),
+  };
+});
 
 /* Logo aus einzelnen Pixeln */
 const BUCHSTABEN = {
@@ -96,6 +106,7 @@ const SPRUECHE = [
 ];
 const spruch = () => $('spruch').textContent = wuerfe
   ? T(...SPRUECHE[(wuerfe - 1) % SPRUECHE.length]) : T('Würfel mal.', 'Give it a roll.');
+const wuerfelName = () => $('w20').setAttribute('aria-label', $('zahl').textContent + T(', d20 würfeln', ', roll the d20'));
 const wuerfeln = befehl => {
   if (rollt) return;
   rollt = true;
@@ -107,6 +118,7 @@ const wuerfeln = befehl => {
     $('zahl').textContent = 1;
     $('w20').classList.remove('rollt');
     wuerfe++; rollt = false;
+    wuerfelName();
     spruch();
     zeile(befehl || 'roll 1d20', el('b', {}, '1'), T(`\nWurf ${wuerfe}, Durchschnitt 1,0`, `\nRoll ${wuerfe}, average 1.0`));
   }, 900);
@@ -145,29 +157,21 @@ $('aktivitaeten').addEventListener('click', () => fenster($('gnome').classList.c
 $('zu').addEventListener('click', () => fenster(false));
 const TERMINAL = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="6" width="42" height="36" rx="7" fill="#d5d8dc"/><rect x="6" y="9" width="36" height="28" rx="4" fill="#1b2230"/><path fill="none" stroke="#fff" stroke-width="3" d="m12 17 6 5-6 5M21 29h9"/></svg>';
 
-/* Projektliste */
-const SCHILD = '<svg viewBox="0 0 72 72" aria-hidden="true"><path fill="#24405f" d="M36 5 62 14v20c0 17-11 28-26 34C21 62 10 51 10 34V14z"/><path fill="#5aa2f5" d="M36 5v63C21 62 10 51 10 34V14z"/><path fill="none" stroke="#f4efe4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="m25 36 8 8 15-17"/></svg>';
-const liste = () => $('liste').replaceChildren(...PROJEKTE.map(p => {
-  const titel = el('h3', {}, el('a', { href: p.link[spr()] }, p.name));
-  if (p.status) titel.append(el('small', {}, wort(p.status)));
-  const zeileP = el('div', { class: 'projekt' });
-  if (p.bild) zeileP.append(el('img', { src: p.bild, alt: '', width: 72, height: 72 }));
-  else zeileP.insertAdjacentHTML('beforeend', SCHILD);
-  zeileP.append(el('div', {}, titel, el('p', {}, p.text[spr()])));
-  if (p.copr) {
-    const code = `sudo dnf copr enable mordu/${p.copr}\nsudo dnf install ${p.copr}`;
-    const c = el('code', {});
-    code.split('\n').forEach((z, i) => c.append(...(i ? [el('br')] : []), z));
-    const k = el('button', { type: 'button', 'aria-label': T('Installation kopieren: ', 'Copy install commands: ') + p.name }, T('Kopieren', 'Copy'));
-    k.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(code); k.textContent = T('Kopiert', 'Copied') }
-      catch { getSelection().selectAllChildren(c); k.textContent = T('Markiert', 'Selected') }
-      setTimeout(() => k.textContent = T('Kopieren', 'Copy'), 1800);
-    });
-    zeileP.append(el('div', { class: 'kopie' }, c, k));
-  } else zeileP.append(el('div', {}, el('a', { class: 'quelle', href: p.link[spr()] + T('#installation', '#install') }, T('Installation aus dem Quellcode', 'Install from source'))));
-  return zeileP;
-}));
+/* Knöpfe zum Kopieren der Installationsbefehle */
+for (const p of PROJEKTE.filter(p => p.copr)) {
+  const code = p.karte.querySelector('code');
+  const k = el('button', { type: 'button', class: 'kopieren', 'data-name': p.name });
+  k.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.innerText); k.textContent = T('Kopiert', 'Copied') }
+    catch { getSelection().selectAllChildren(code); k.textContent = T('Markiert', 'Selected') }
+    setTimeout(kopierText, 1800);
+  });
+  code.after(k);
+}
+const kopierText = () => document.querySelectorAll('.kopieren').forEach(k => {
+  k.textContent = T('Kopieren', 'Copy');
+  k.setAttribute('aria-label', T('Kopieren: Installation von ', 'Copy: install commands for ') + k.dataset.name);
+});
 
 const dash = (name, bild, los) => {
   const b = el('button', { type: 'button', 'aria-label': name, title: name });
@@ -176,7 +180,7 @@ const dash = (name, bild, los) => {
   $('dash').append(b);
 };
 dash('Terminal', TERMINAL, () => fenster(true));
-for (const p of PROJEKTE) dash(p.name, p.bild ? `<img src="${p.bild}" alt="">` : SCHILD, () => zeige(p));
+for (const p of PROJEKTE) dash(p.name, `<img src="${p.bild}" alt="">`, () => zeige(p));
 
 /* Navigation: ganz oben durchsichtig, beim Scrollen mit dunklem Grund */
 const navi = () => document.querySelector('nav').classList.toggle('oben', scrollY < 8);
@@ -184,7 +188,7 @@ addEventListener('scroll', navi, { passive: true });
 navi();
 
 /* Sprache */
-const alles = () => { liste(); begruessung(); spruch(); uhr() };
+const alles = () => { kopierText(); wuerfelName(); begruessung(); spruch(); uhr() };
 $('sprache').addEventListener('click', () => {
   document.documentElement.lang = T('en', 'de');
   try { localStorage.setItem('sprache', spr()) } catch {}
@@ -204,7 +208,7 @@ const falter = Array.from({ length: innerWidth < 700 ? 9 : 18 }, (_, i) => ({
   x: Math.random() * innerWidth, y: 60 + Math.random() * 520, vx: 0, vy: 0,
   g: 2 + i % 3 * .5, f: FARBEN[i % 3], w: Math.random() * 6.3, r: 30 + Math.random() * 90,
 }));
-let maus = null, sichtbar = true, laeuft = false;
+let maus = null, sichtbar = true, laeuft = false, pause = false;
 const masse = () => {
   const d = Math.min(devicePixelRatio || 1, 2);
   cv.width = buehne.clientWidth * d; cv.height = buehne.clientHeight * d;
@@ -231,11 +235,11 @@ const male = t => {
   });
 };
 const schleife = t => {
-  if (!sichtbar) { laeuft = false; return }
+  if (!sichtbar || pause) { laeuft = false; return }
   male(t);
   requestAnimationFrame(schleife);
 };
-const start = () => { if (!laeuft && !ruhig) { laeuft = true; requestAnimationFrame(schleife) } };
+const start = () => { if (!laeuft && !ruhig && !pause) { laeuft = true; requestAnimationFrame(schleife) } };
 if (!ruhig) {
   const groesse = new ResizeObserver(masse); groesse.observe(buehne);
   const blick = new IntersectionObserver(e => { sichtbar = e[0].isIntersecting; if (sichtbar) start() }); blick.observe(buehne);
@@ -243,5 +247,19 @@ if (!ruhig) {
   buehne.addEventListener('pointermove', folge);
   buehne.addEventListener('pointerdown', folge);
   buehne.addEventListener('pointerleave', () => maus = null);
+
+  /* Falter und Lichtschein lassen sich anhalten, die Wahl bleibt gespeichert */
+  const halte = an => {
+    pause = an;
+    document.documentElement.classList.toggle('pause', an);
+    $('bewegung').setAttribute('aria-pressed', an);
+    if (!an) start();
+  };
+  $('bewegung').hidden = false;
+  try { halte(localStorage.getItem('pause') === '1') } catch {}
+  $('bewegung').addEventListener('click', () => {
+    halte(!pause);
+    try { localStorage.setItem('pause', pause ? '1' : '0') } catch {}
+  });
 }
 }
