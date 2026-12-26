@@ -1,0 +1,29 @@
+# mordulab.bid
+
+**mordulab.bid** is the personal page of mordu: a MacBook with a working terminal, a Touch Bar that opens the projects, a dot matrix printer and a d20 that always rolls a 1.
+
+🇩🇪 [Deutsche Version](README.de.md) · 🌐 [mordulab.bid](https://mordulab.bid) · 📖 [Wiki](https://wiki.mordulab.bid)
+
+<p align="center"><img src="docs/screenshot.png" width="640" alt="The page: a MacBook running GNOME on a black background"></p>
+
+## Usage
+
+Plain HTML, CSS and JavaScript, no build step. To view it locally:
+
+```bash
+python3 -m http.server
+```
+
+| File | What it holds |
+|---|---|
+| `projekte.js` | The projects. A new entry adds a card, a Touch Bar key and a dock icon |
+| `index.html` | All other text, in German and English |
+| `style.css` | The look |
+| `app.js` | Terminal, Touch Bar, d20, printer and moths |
+
+## License
+
+The fonts are under the SIL Open Font License ([details](fonts/LIZENZEN.txt)). The wallpaper is the Fedora 42 default by the Fedora Design Team, [CC BY-SA 4.0](img/LIZENZ-f42-tag.txt).
+
+---
+by **mordu** · [wiki.mordulab.bid](https://wiki.mordulab.bid)

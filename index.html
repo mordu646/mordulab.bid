@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>mordu</title>
+<meta name="claude:search" content="Personal landing page of mordu, a digital business card on black. A MacBook running a GNOME desktop shows a working terminal, its Touch Bar opens the Fedora projects, a dot matrix printer prints an about page, a d20 can be rolled and pixel moths follow the pointer. In German and English.">
+<meta name="description" content="mordu baut kleine Desktop-Tools für Fedora, hilft an einem digitalen Pen-&-Paper-Tisch mit und kümmert sich um ein Retro-LAN-Wiki.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://mordulab.bid/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath fill='%230e1a2b' d='M0 0h9v9H0z'/%3E%3Cpath fill='%23ffb454' d='M2 1h1v7H2zM6 1h1v7H6zM3 2h1v1H3zM5 2h1v1H5zM4 3h1v2H4z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+// Sprache vor dem ersten Zeichnen festlegen, damit nichts umspringt
+{ let l; try { l = localStorage.getItem('sprache') } catch {}
+  document.documentElement.lang = l || (/^de/.test(navigator.language) ? 'de' : 'en') }
+</script>
+</head>
+<body>
+<nav>
+  <a class="marke" href="#oben">mordu</a>
+  <a href="#projekte"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+  <a href="#ueber"><span lang="de">Über mich</span><span lang="en">About</span></a>
+  <a href="#dabei"><span lang="de">Außerdem</span><span lang="en">Also</span></a>
+  <a href="#kontakt"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+  <button id="sprache" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button>
+</nav>
+
+<header id="oben">
+  <canvas id="falter" aria-hidden="true"></canvas>
+  <h1 id="logo" aria-label="mordu"></h1>
+  <p class="intro" lang="de">Kleine Desktop-Tools für Fedora, ein digitaler Pen-&amp;-Paper-Tisch und ein Wiki über Spiele und Hardware bis 2005.</p>
+  <p class="intro" lang="en">Small desktop tools for Fedora, a digital pen-and-paper table and a wiki about games and hardware up to 2005.</p>
+  <div class="buehne">
+    <div class="schein" aria-hidden="true"></div>
+    <div class="laptop">
+      <div class="deckel">
+        <div class="gnome" id="gnome">
+          <div class="leiste">
+            <button id="aktivitaeten" type="button" aria-label="Terminal ein- oder ausblenden / Toggle terminal"><i></i><i></i><i></i><i></i><i></i></button>
+            <time id="uhr"></time>
+            <svg viewBox="0 0 62 16" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 6q7-6 14 0M5 9.5q4-3.5 8 0"/><path d="M31 5q3 3 0 6M34 3q5 5 0 10"/><rect x="42" y="4" width="16" height="9" rx="2"/></g><circle cx="9" cy="13" r="1.6" fill="#fff"/><path fill="#fff" d="M22 6h3l4-3v10l-4-3h-3zM44 6h9v5h-9zM59 7h2v3h-2z"/></svg>
+          </div>
+          <div class="fenster" id="fenster">
+            <div class="kopf"><span>mordu@mordulab:~</span><button id="zu" type="button" aria-label="Terminal schließen / Close terminal"><svg viewBox="0 0 10 10" aria-hidden="true"><path stroke="#fff" stroke-width="1.5" d="m2 2 6 6M8 2 2 8"/></svg></button></div>
+            <div class="schirm" id="schirm">
+              <div id="ausgabe" aria-live="polite"></div>
+              <form id="eingabe" autocomplete="off">
+                <label for="befehl">$</label>
+                <input id="befehl" type="text" spellcheck="false" autocapitalize="none" enterkeyhint="go" placeholder=" " aria-label="Terminal">
+              </form>
+            </div>
+          </div>
+          <div class="dash" id="dash"></div>
+        </div>
+      </div>
+      <div class="scharnier"></div>
+      <div class="unterteil">
+        <div class="touchbar" id="touchbar" role="group" aria-label="Touch Bar"></div>
+        <div class="tasten" id="tasten" aria-hidden="true"></div>
+        <div class="trackpad"></div>
+      </div>
+      <div class="kante"></div>
+    </div>
+  </div>
+  <p class="unter" lang="de">Mein Hauptgerät: MacBook Pro A2251 mit Fedora Workstation 45 und GNOME. Mittlerweile kennt man mich damit.</p>
+  <p class="unter" lang="en">My main machine: a MacBook Pro A2251 running Fedora Workstation 45 and GNOME. By now, people know me for it.</p>
+  <p class="links">
+    <a href="https://github.com/mordu646">GitHub</a>
+    <a href="https://wiki.mordulab.bid">Wiki</a>
+    <a href="https://copr.fedorainfracloud.org/coprs/mordu/">COPR</a>
+  </p>
+</header>
+
+<main>
+  <section id="projekte">
+    <h2 lang="de">Tools für Fedora und Linux</h2>
+    <h2 lang="en">Tools for Fedora and Linux</h2>
+    <p class="unter" lang="de">Inoffizielle Community-Projekte, von mir gebaut und gepackt.</p>
+    <p class="unter" lang="en">Unofficial community projects, built and packaged by me.</p>
+    <div id="liste" class="karten"></div>
+    <noscript><p>Alle Projekte findest du auf <a href="https://github.com/mordu646">GitHub</a>.</p></noscript>
+  </section>
+
+  <section id="ueber">
+    <h2 lang="de">IT-Nerd durch und durch</h2>
+    <h2 lang="en">IT nerd through and through</h2>
+    <div class="drucker" id="drucker">
+      <div class="schacht">
+        <div class="papier">
+          <h3 lang="de">Menü-Ausdruck</h3>
+          <h3 lang="en">Menu printout</h3>
+          <dl lang="de">
+            <div><dt>Beruf</dt><dd>Hardware-Produktmanager</dd></div>
+            <div><dt>Backup</dt><dd>Veeam Backup &amp; Replication, als VMCE und VMCA. Repositories und Jobs laufen im Blindflug.</dd></div>
+            <div><dt>Denkt in</dt><dd>PowerShell</dd></div>
+            <div><dt>VMware</dt><dd>seit 3.5</dd></div>
+            <div><dt>Windows Server</dt><dd>seit 2000/2003, auch als Small Business Server</dd></div>
+            <div><dt>Erstes System</dt><dd>DOS 6.0 oder 6.22, danach alle Windows-Versionen</dd></div>
+            <div><dt>Smartphone</dt><dd>HTC HD2 und XDA, auf Platin-Trophäe durchgespielt</dd></div>
+            <div><dt>Begeistert von</dt><dd>Retro-LAN und Retro-Hardware</dd></div>
+            <div><dt>Zockt</dt><dd>Command &amp; Conquer, Cyberpunk und Diablo II: Resurrected. Immer her damit!</dd></div>
+            <div><dt>Liebt</dt><dd>Nadeldrucker. Den OKI 3390 konfiguriert man per Papier, einfach güldisch.</dd></div>
+          </dl>
+          <dl lang="en">
+            <div><dt>Job</dt><dd>Hardware product manager</dd></div>
+            <div><dt>Backup</dt><dd>Veeam Backup &amp; Replication, as VMCE and VMCA. I set up repositories and jobs blindfolded.</dd></div>
+            <div><dt>Thinks in</dt><dd>PowerShell</dd></div>
+            <div><dt>VMware</dt><dd>since 3.5</dd></div>
+            <div><dt>Windows Server</dt><dd>since 2000/2003, Small Business Server included</dd></div>
+            <div><dt>First system</dt><dd>DOS 6.0 or 6.22, then every Windows version</dd></div>
+            <div><dt>Smartphone</dt><dd>HTC HD2 and XDA, finished with the platinum trophy</dd></div>
+            <div><dt>Excited about</dt><dd>Retro LAN and retro hardware</dd></div>
+            <div><dt>Plays</dt><dd>Command &amp; Conquer, Cyberpunk and Diablo II: Resurrected. Bring it on!</dd></div>
+            <div><dt>Loves</dt><dd>Dot matrix printers. You configure the OKI 3390 on paper, pure gold.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="geraet">
+        <div class="walze"><i></i></div>
+        <div class="front">
+          <span>24 <span lang="de">Nadeln</span><span lang="en">pins</span></span>
+          <button id="drucken" type="button"><span lang="de">Noch mal drucken</span><span lang="en">Print again</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wuerfel">
+    <button id="w20" type="button" aria-label="d20">
+      <svg viewBox="-100 -112 200 224" aria-hidden="true">
+        <g id="flaechen" stroke-width="1.5" stroke-linejoin="round"></g>
+        <text id="zahl" y="14" text-anchor="middle">20</text>
+      </svg>
+    </button>
+    <p id="spruch" aria-live="polite"></p>
+  </section>
+
+  <section id="dabei">
+    <h2 lang="de">Außerdem dabei</h2>
+    <h2 lang="en">Also involved in</h2>
+    <div class="karten">
+      <article>
+        <svg viewBox="0 0 240 130" aria-hidden="true"><path fill="#7a2f2f" d="M0 92 120 56l120 36-120 38z"/><path fill="#5c2121" d="M0 92v14l98 24h22z"/><path fill="#f4efe4" d="m88 84 44-13 36 11-45 14z"/><path stroke="#c9b993" stroke-width="2" d="m100 84 34-10M112 88l34-10"/><path fill="#ffb454" d="m60 60 20-12 20 12v23L80 95 60 83z"/><path fill="#d98a26" d="m80 74 20-14v23L80 95z"/><path fill="#ffd596" d="m60 60 20-12 20 12-20 14z"/><path fill="#5aa2f5" d="m170 66 9-24 9 24z"/><circle cx="179" cy="40" r="8" fill="#8fc2fb"/><ellipse cx="179" cy="67" rx="12" ry="4" fill="#2f6fbd"/></svg>
+        <h3><a href="https://dice-together.bid/">Dicetogether</a></h3>
+        <p lang="de">Ein Pen-&amp;-Paper-Tisch zum Selbsthosten, der im Browser läuft. <a href="https://github.com/Woitzi">Woitzi</a> entwickelt ihn, ich bin Level-1- und Level-2-Support in einer Person.</p>
+        <p lang="en">A self-hosted pen-and-paper table that runs in the browser. <a href="https://github.com/Woitzi">Woitzi</a> develops it, I am level 1 and level 2 support in one person.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 240 130" aria-hidden="true"><rect x="56" y="8" width="128" height="84" rx="6" fill="#aeb6c0"/><rect x="61" y="13" width="118" height="74" rx="2" fill="#08111d"/><path fill="#1d4f8c" d="M61 87V60l34-24 30 22 24-14 30 26v17z"/><circle cx="152" cy="30" r="8" fill="#ffb454"/><path fill="#cfd5dc" d="M40 92h160l16 26H24z"/><path fill="#000" d="M46 95h148l4 6H42z"/><path fill="#5aa2f5" d="M58 96h20l-1 4H57z"/><path fill="#ffb454" d="M82 96h28v4H81z"/><path fill="#f4efe4" d="M114 96h28v4h-28zM146 96h20l1 4h-21z"/><path fill="#8e97a2" d="M24 118h192v5H24zM94 105h52l3 10H91z"/></svg>
+        <h3><a href="https://github.com/kaiT2en/KaiT2en-Fedora">KAIT2EN</a></h3>
+        <p lang="de">Bringt T2-Macs unter Fedora zum Laufen. Von mir kommt der <a href="https://github.com/kaiT2en/KaiT2en-Fedora/pull/140">T2 DFR Creator</a> für Touch-Bar-Icons.</p>
+        <p lang="en">Gets T2 Macs running on Fedora. My part is the <a href="https://github.com/kaiT2en/KaiT2en-Fedora/pull/140">T2 DFR Creator</a> for Touch Bar icons.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 240 130" aria-hidden="true"><path fill="#2f6fbd" d="M66 12h98l12 12v98H66z"/><path fill="#1f4f8a" d="M66 112h110v10H66z"/><path fill="#c7ced6" d="M88 12h62v36H88z"/><path fill="#1f4f8a" d="M128 17h13v26h-13z"/><path fill="#f4efe4" d="M80 62h82v50H80z"/><path stroke="#c9b993" stroke-width="2" d="M88 76h66M88 88h66M88 100h40"/></svg>
+        <h3><a href="https://wiki-retrolan.mordulab.bid">Retro-Lan Wiki</a></h3>
+        <p lang="de">Sammelt Spiele, Hardware und Treiber bis 2005. Die meisten Seiten sind für Mitglieder.</p>
+        <p lang="en">Collects games, hardware and drivers up to 2005. Most pages are for members.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="horizont" aria-hidden="true"></div>
+    <h2 lang="de">Etwas klemmt?</h2>
+    <h2 lang="en">Something stuck?</h2>
+    <p class="unter" lang="de">Schreib ein Issue im passenden Projekt, auf Deutsch oder Englisch. Die Ausgabe aus dem Terminal hilft sehr. Für alles andere schreib mir eine Mail.</p>
+    <p class="unter" lang="en">Open an issue in the matching project, in German or English. The output from your terminal helps a lot. For anything else, send me an email.</p>
+    <div class="wege">
+      <a class="knopf" href="https://github.com/mordu646?tab=repositories"><span lang="de">Projekt auf GitHub wählen</span><span lang="en">Pick a project on GitHub</span></a>
+      <a class="knopf hohl" href="mailto:dwaldecker@pm.me">dwaldecker@pm.me</a>
+      <a class="knopf hohl" href="https://www.hardwareluxx.de/community/members/mordu.312014/">Hardwareluxx</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>by <b>mordu</b></span>
+  <span><span lang="de">Hintergrundbild im Laptop:</span><span lang="en">Wallpaper on the laptop:</span> <a href="https://packages.fedoraproject.org/pkgs/f42-backgrounds/f42-backgrounds/">Fedora 42</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+  <a href="https://wiki.mordulab.bid">wiki.mordulab.bid</a>
+</footer>
+
+<script src="projekte.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

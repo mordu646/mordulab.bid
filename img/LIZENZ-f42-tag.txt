@@ -1,0 +1,3 @@
+f42-tag.jpg: Standard-Hintergrund von Fedora 42 (Tag), verkleinert, aus dem Paket f42-backgrounds-base 42.0.0.
+Urheber: Fedora Design Team
+Lizenz: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/

@@ -1,0 +1,29 @@
+# mordulab.bid
+
+**mordulab.bid** ist die persönliche Seite von mordu: ein MacBook mit einem Terminal zum Tippen, eine Touch Bar, die die Projekte öffnet, ein Nadeldrucker und ein d20, der immer eine 1 würfelt.
+
+🇬🇧 [English version](README.md) · 🌐 [mordulab.bid](https://mordulab.bid) · 📖 [Wiki](https://wiki.mordulab.bid)
+
+<p align="center"><img src="docs/screenshot.png" width="640" alt="Die Seite: ein MacBook mit GNOME auf schwarzem Grund"></p>
+
+## Benutzung
+
+Reines HTML, CSS und JavaScript, ohne Build. So siehst du die Seite lokal:
+
+```bash
+python3 -m http.server
+```
+
+| Datei | Was drinsteht |
+|---|---|
+| `projekte.js` | Die Projekte. Ein neuer Eintrag ergibt eine Karte, eine Taste in der Touch Bar und ein Symbol im Dock |
+| `index.html` | Alle anderen Texte, auf Deutsch und Englisch |
+| `style.css` | Das Aussehen |
+| `app.js` | Terminal, Touch Bar, d20, Drucker und Falter |
+
+## Lizenz
+
+Die Schriften stehen unter der SIL Open Font License ([Details](fonts/LIZENZEN.txt)). Das Hintergrundbild ist der Standard-Hintergrund von Fedora 42 vom Fedora Design Team, [CC BY-SA 4.0](img/LIZENZ-f42-tag.txt).
+
+---
+by **mordu** · [wiki.mordulab.bid](https://wiki.mordulab.bid)
