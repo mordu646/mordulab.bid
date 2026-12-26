@@ -262,4 +262,39 @@ if (!ruhig) {
     try { localStorage.setItem('pause', pause ? '1' : '0') } catch {}
   });
 }
+
+/* Das MacBook klappt zu, während es oben aus dem Bild wandert, und beim Zurückscrollen wieder auf */
+if (!ruhig) {
+  const laptop = document.querySelector('.laptop'), deckel = laptop.querySelector('.deckel');
+  const leiste = document.querySelector('nav');
+  let anteil = 0, geplant = false;
+  const klappe = () => {
+    geplant = false;
+    const kasten = laptop.getBoundingClientRect(), h = deckel.offsetHeight, unten = kasten.height - h - 9;
+    const scharnier = kasten.top + h, ende = leiste.offsetHeight + 24;
+    // Beginnt erst, wenn ein Drittel des Deckels weg und die Tastatur ganz im Bild ist
+    const beginn = Math.max(ende + 120, Math.min(leiste.offsetHeight + h * .65, innerHeight - unten - 20));
+    const neu = pause ? 0 : Math.min(1, Math.max(0, (beginn - scharnier) / (beginn - ende)));
+    if (neu === anteil) return;
+    anteil = neu;
+    // Zugeklappt deckt der Deckel das Unterteil genau ab: vorn so breit wie das Gehäuse, unten bis zur Vorderkante
+    const breiter = kasten.width / deckel.offsetWidth;
+    const neigung = Math.asin(Math.min(1, unten / (h * breiter)));
+    const fern = h * Math.cos(neigung) * breiter / (breiter - 1);
+    const winkel = anteil * (90 + neigung * 180 / Math.PI);
+    deckel.style.transform = anteil ? `perspective(${1800 + (fern - 1800) * anteil}px) rotateX(${-winkel}deg)` : '';
+    deckel.style.setProperty('--dunkel', Math.min(.85, winkel / 90));
+    if (anteil) deckel.classList.add('klappt');
+    deckel.classList.toggle('zu', winkel > 90);
+  };
+  const plane = () => { if (!geplant) { geplant = true; requestAnimationFrame(klappe) } };
+  addEventListener('scroll', plane, { passive: true });
+  addEventListener('resize', plane);
+  $('bewegung').addEventListener('click', plane);
+  // Wer mit der Tastatur zurück ins MacBook springt, bekommt es aufgeklappt zu sehen
+  laptop.addEventListener('focusin', e => {
+    if (anteil && e.target.matches(':focus-visible')) laptop.scrollIntoView({ block: innerHeight > laptop.offsetHeight + 80 ? 'center' : 'end' });
+  });
+  klappe();
+}
 }
