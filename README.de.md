@@ -4,7 +4,8 @@
 
 🇬🇧 [English version](README.md) · 🌐 [mordulab.bid](https://mordulab.bid) · 📖 [Wiki](https://wiki.mordulab.bid)
 
-[![Buy Me a Coffee](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
+[![Geschrieben in: HTML, CSS, JavaScript](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/web-de.svg)](https://github.com/mordu646/mordulab.bid)
+[![Buy Me a Coffee: mordu](https://raw.githubusercontent.com/mordu646/mordu646/main/assets/badges/buy-me-a-coffee.svg)](https://buymeacoffee.com/mordu)
 
 <p align="center"><img src="docs/screenshot.png" width="640" alt="Die Seite: ein MacBook mit GNOME auf schwarzem Grund"></p>
 
