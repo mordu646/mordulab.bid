@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>FamilyTux</title>
+  <path d="M64 10 L118 56 Q120 60 116 60 H108 V110 Q108 118 100 118 H28 Q20 118 20 110 V60 H12 Q8 60 10 56 Z" fill="#c64600"/>
+  <path d="M64 6 L118 52 Q120 56 116 56 H108 V106 Q108 114 100 114 H28 Q20 114 20 106 V56 H12 Q8 56 10 52 Z" fill="#ff7800"/>
+  <g id="gross">
+    <path d="M50 46 C36 46 34 60 34 72 C34 82 28 88 28 98 C28 108 38 110 50 110 C62 110 72 108 72 98 C72 88 66 82 66 72 C66 60 64 46 50 46 Z" fill="#241f31"/>
+    <path d="M50 66 C41 66 38 78 38 90 C38 101 43 105 50 105 C57 105 62 101 62 90 C62 78 59 66 50 66 Z" fill="#fff"/>
+    <circle cx="44.500" cy="59" r="4.500" fill="#fff"/><circle cx="55.500" cy="59" r="4.500" fill="#fff"/>
+    <circle cx="45.500" cy="59.500" r="2" fill="#241f31"/><circle cx="54.500" cy="59.500" r="2" fill="#241f31"/>
+    <path d="M44 65 Q50 61 56 65 Q50 72 44 65 Z" fill="#f8e45c"/>
+    <ellipse cx="41" cy="109" rx="9" ry="3.500" fill="#f8e45c"/><ellipse cx="59" cy="109" rx="9" ry="3.500" fill="#f8e45c"/>
+  </g>
+  <g transform="translate(56.500 43) scale(.62)">
+    <path d="M50 46 C36 46 34 60 34 72 C34 82 28 88 28 98 C28 108 38 110 50 110 C62 110 72 108 72 98 C72 88 66 82 66 72 C66 60 64 46 50 46 Z" fill="#241f31"/>
+    <path d="M50 66 C41 66 38 78 38 90 C38 101 43 105 50 105 C57 105 62 101 62 90 C62 78 59 66 50 66 Z" fill="#fff"/>
+    <circle cx="44" cy="59" r="5" fill="#fff"/><circle cx="56" cy="59" r="5" fill="#fff"/>
+    <circle cx="45" cy="59.500" r="2.500" fill="#241f31"/><circle cx="55" cy="59.500" r="2.500" fill="#241f31"/>
+    <path d="M43 65 Q50 60 57 65 Q50 73 43 65 Z" fill="#f8e45c"/>
+    <ellipse cx="41" cy="109" rx="9" ry="3.500" fill="#f8e45c"/><ellipse cx="59" cy="109" rx="9" ry="3.500" fill="#f8e45c"/>
+  </g>
+</svg>
