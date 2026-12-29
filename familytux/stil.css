@@ -61,7 +61,7 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;font
 .zzz{font:700 17px InterV,sans-serif;fill:#fff;opacity:0;transition:opacity .6s .3s}
 #haus[data-tun=zeit] .dunkel{opacity:.68}#haus[data-tun=zeit] .zzz{opacity:1}
 .led{fill:#33d17a}
-#haus[data-tun=updates] .led circle,#haus[data-tun=sichern] .led circle{animation:led .3s steps(2) 8 alternate}
+#haus[data-tun=updates] .led circle{animation:led .3s steps(2) 8 alternate}
 .led circle:nth-child(3n){animation-delay:.12s!important}.led circle:nth-child(3n+1){animation-delay:.2s!important}
 @keyframes led{to{fill:#f8e45c}}
 #kabel path{stroke:#ffe27a;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 1;opacity:0}
@@ -69,8 +69,8 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;font
 @keyframes strom{0%{stroke-dasharray:0 1;opacity:1}55%{stroke-dasharray:1 1;opacity:1}100%{stroke-dasharray:1 1;opacity:0}}
 .bild{display:none}
 #haus:not([data-tun]) .b-ruhe,#haus[data-tun=updates] .b-updates,#haus[data-tun=anruf] .b-anruf,#haus[data-tun=zeit] .b-zeit,#haus[data-tun=blick] .b-blick,#haus[data-tun=sichern] .b-sichern{display:inline}
-.w,.w-wartet{display:none}
-#haus[data-werk=aus] .w-aus,#haus[data-werk=an] .w-an,#haus[data-werk=laedt] .w-laedt,#haus.wartet .w-wartet{display:inline}
+.w,.w-wartet,.w-fehlt{display:none}
+#haus[data-werk=aus] .w-aus,#haus[data-werk=an] .w-an,#haus[data-werk=updates] .w-updates,#haus[data-werk=sichern] .w-sichern,#haus.wartet .w-wartet,#haus.fehlt .w-fehlt{display:inline}
 .w-kachel{fill:#2ec27e}#haus[data-werk=aus] .w-kachel{fill:#e01b24}
 .fuellt{transform-box:fill-box;transform-origin:0 50%;animation:fuellt 1.8s ease-out both}
 @keyframes fuellt{from{transform:scaleX(0)}}

@@ -24,19 +24,21 @@ alle('.pc', haus).forEach(g => {
   const bild = (n, s) => `<g class="bild b-${n}">${s}</g>`;
   const mit = r => r.includes(raum);
   const laedt = flaeche('#5e3aa8') + `<path d="M${mx} ${y + 8}v13m-6-6 6 6 6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` + balken('#57e389');
+  const sichert = flaeche('#1a7f5a') + `<path d="M${mx - 13} ${y + 8}h9l3 4h14v12h-26z" fill="#fff"/>` + balken('#f8e45c');
   g.innerHTML = `<path d="M${mx - 5} ${y + h}h10v8h-10zM${mx - 16} ${y + h + 7}h32v4h-32z" fill="#3d3548"/><rect x="${x - 4}" y="${y - 4}" width="${b + 8}" height="${h + 8}" rx="5" fill="#241f31"/>` + (aus ? `<g class="w w-aus">${flaeche('#0d0b12')}<path d="M${x} ${y}h26l-26 30z" fill="#ffffff12"/><path d="M${mx - 6} ${my - 5}a8.500 8.500 0 1 0 12 0M${mx} ${my - 10}v9" fill="none" stroke="#8a8396" stroke-width="2.600" stroke-linecap="round"/></g>`
-    + `<g class="w w-an">${ruhe}</g><g class="w w-laedt">${laedt}</g>`
+    + `<g class="w w-an">${ruhe}</g><g class="w w-updates">${laedt}</g><g class="w w-sichern">${sichert}</g>`
+    + `<g class="w-fehlt"><circle cx="${x}" cy="${y}" r="12" fill="#e01b24"/><path d="M${x} ${y - 6}v7M${x} ${y + 5.500}v.1" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/></g>`
     + `<g class="w-wartet"><circle cx="${x + b}" cy="${y}" r="12" fill="#ff7800"/><path d="M${x + b} ${y - 6}v6l4 3" fill="none" stroke="#241f31" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></g>` :
     bild('ruhe', ruhe)
     + bild('updates', laedt)
     + bild('anruf', mit(['platz', 'kind']) ? flaeche(raum === 'kind' ? '#f7a14a' : '#8fd0f5') + `<g class="klingelt">${GESICHT(mx, my, 15)}</g>` : ruhe)
     + bild('zeit', raum === 'kind' ? flaeche('#241f31') + `<rect x="${mx - 9}" y="${my - 3}" width="18" height="14" rx="3" fill="#ffb454"/><path d="M${mx - 5} ${my - 3}v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#ffb454" stroke-width="3"/>` : ruhe)
     + bild('blick', raum === 'platz' ? flaeche('#c64600') + spiel(x + 7, y + 7, .8) : raum === 'kind' ? spiel(x, y, 1) + `<rect x="${x + b - 21}" y="${y + 4}" width="17" height="8" rx="4" fill="#ff7800" stroke="#fff"/>` : ruhe)
-    + bild('sichern', mit(['wohn', 'kind']) ? flaeche('#1a7f5a') + `<path d="M${mx - 13} ${y + 8}h9l3 4h14v12h-26z" fill="#fff"/>` + balken('#f8e45c') : ruhe));
+    + bild('sichern', mit(['wohn', 'kind']) ? sichert : ruhe));
 });
 
 const TUN = {
-  updates: { name: ['Updates', 'Updates'], kabel: ['wohn', 'kind', 'server'], bild: 'M12 4v11m-5-5 5 5 5-5M5 20h14',
+  updates: { laeuft: true, name: ['Updates', 'Updates'], kabel: ['wohn', 'kind', 'server'], bild: 'M12 4v11m-5-5 5 5 5-5M5 20h14',
     text: ['Updates für alle: erst ein PC, und wenn das klappt, der Rest. Vorher siehst du, was sich ändert.', 'Updates for everyone: first one PC, then the rest if it went well. You see what changes beforehand.'] },
   anruf: { name: ['Anrufen', 'Call'], kabel: ['kind'], bild: 'M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z',
     text: ['Papa ruft im Kinderzimmer an. Die Kamera dort geht erst an, wenn jemand auf „Annehmen“ klickt.', 'Dad calls the children’s room. The camera there only turns on when somebody clicks “Accept”.'] },
@@ -44,7 +46,7 @@ const TUN = {
     text: ['Feierabend: Die Zeit für heute ist um, der Kinder-PC sperrt sich. Gute Nacht!', 'Time’s up for today and the child’s PC locks itself. Good night!'] },
   blick: { name: ['Blick', 'View'], kabel: ['kind'], bild: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
     text: ['Du siehst den Bildschirm im Kinderzimmer. Oben rechts leuchtet dort das orange Zeichen, damit es jeder merkt.', 'You see the screen in the children’s room. The orange sign is lit there at the top right, so everyone notices.'] },
-  sichern: { name: ['Sichern', 'Back up'], kabel: ['wohn', 'kind'], bild: 'M4 7h16v13H4zM3 3h18v4H3zM10 11h4',
+  sichern: { laeuft: true, name: ['Sichern', 'Back up'], kabel: ['wohn', 'kind'], bild: 'M4 7h16v13H4zM3 3h18v4H3zM10 11h4',
     text: ['Bilder und Dokumente wandern verschlüsselt in deine Sicherung.', 'Pictures and documents go into your backup, encrypted.'] },
 };
 const RAUM = {
@@ -59,69 +61,82 @@ const sage = m => { meldung = m; $('meldung').textContent = t(m) };
 const leiste = $('touchbar');
 leiste.innerHTML = Object.entries(TUN).map(([k, a]) => `<button type="button" data-tun="${k}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a.bild}"/></svg><span></span></button>`).join('');
 alle('#kabel path').forEach(p => p.setAttribute('pathLength', 1));
-/* Der PC in der Werkstatt lässt sich ein- und ausschalten. Ist er aus, merkt FamilyTux seine Updates vor und holt sie nach. */
+/* Der PC in der Werkstatt lässt sich ein- und ausschalten. Ist er aus, merkt FamilyTux seine Updates vor und holt sie nach.
+   Sicherungen holt die App nicht nach, darum sagt die Seite das auch so. */
+const DAUER = 3200;
 const WERK = {
   an: ['Werkstatt: Der PC läuft. Noch ein Klick schaltet ihn wieder aus.', 'Workshop: the PC is running. Another click turns it off again.'],
   aus: ['Werkstatt: Der PC ist aus. FamilyTux zeigt ihn jetzt als nicht erreichbar.', 'Workshop: the PC is off. FamilyTux now shows it as unreachable.'],
   vorgemerkt: ['Erst ein PC, dann der Rest. Die Werkstatt ist aus, ihre Updates sind vorgemerkt: Schalte den PC dort ein!', 'First one PC, then the rest. The workshop is off, so its updates are scheduled: turn that PC on!'],
   holt: ['Die Werkstatt ist wieder da, und FamilyTux holt die vorgemerkten Updates nach.', 'The workshop is back, and FamilyTux catches up on the scheduled updates.'],
   fertig: ['Werkstatt: Die Updates sind nachgeholt, der PC ist wieder auf dem neuesten Stand.', 'Workshop: the updates are done, and the PC is up to date again.'],
-  abbruch: ['Werkstatt: Mitten im Update ausgeschaltet! FamilyTux merkt es vor und holt es nach. Bei einem echten PC lieber warten.', 'Workshop: turned off in the middle of an update! FamilyTux schedules it again. With a real PC, better wait.'],
+  abbruch_updates: ['Werkstatt: Mitten im Update ausgeschaltet! FamilyTux merkt es vor und holt es nach. Bei einem echten PC lieber warten.', 'Workshop: turned off in the middle of an update! FamilyTux schedules it again. With a real PC, better wait.'],
+  ohne: ['Die Werkstatt ist aus und wird nicht gesichert. Schalte den PC dort ein und klick noch einmal auf „Sichern“.', 'The workshop is off and is not backed up. Turn that PC on and click “Back up” again.'],
+  an_sichern: ['Werkstatt: Der PC läuft. Jetzt klappt es auch mit dem Sichern.', 'Workshop: the PC is running. Now backing up works, too.'],
+  abbruch_sichern: ['Werkstatt: Mitten im Sichern ausgeschaltet! Diese Sicherung fehlt jetzt, also später noch einmal sichern.', 'Workshop: turned off in the middle of a backup! That backup is missing now, so back up again later.'],
 };
-const werk = { an: false, wartet: false, laedt: false, uhr: 0 };
+// tut: was dort gerade läuft ('updates' oder 'sichern'), wartet: Updates vorgemerkt, fehlt: Sicherung ausgefallen
+const werk = { an: false, wartet: false, fehlt: false, tut: '', uhr: 0 };
 const zeigeWerk = () => {
-  haus.dataset.werk = werk.laedt ? 'laedt' : werk.an ? 'an' : 'aus';
+  haus.dataset.werk = werk.tut || (werk.an ? 'an' : 'aus');
   haus.classList.toggle('wartet', werk.wartet);
+  haus.classList.toggle('fehlt', werk.fehlt);
   haus.querySelector('[data-raum=werk]').setAttribute('aria-pressed', werk.an);
 };
-const ladeWerk = () => {
-  clearTimeout(werk.uhr); werk.wartet = false; werk.laedt = true;
+const starteWerk = was => {
+  clearTimeout(werk.uhr); werk.tut = was;
+  if (was === 'updates') werk.wartet = false;
   werk.uhr = setTimeout(() => {
     const nachgeholt = meldung === WERK.holt;
-    werk.laedt = false; zeigeWerk();
+    werk.tut = ''; zeigeWerk();
     if (nachgeholt) sage(WERK.fertig);
-  }, 3200);
+  }, DAUER);
 };
 const schalteWerk = () => {
-  const mittendrin = werk.laedt;
-  clearTimeout(werk.uhr); werk.laedt = false; werk.an = !werk.an;
+  const lief = werk.tut;
+  clearTimeout(werk.uhr); werk.tut = ''; werk.an = !werk.an;
   const kabel = haus.querySelector('[data-z=werk]');
   kabel.classList.remove('an');
-  if (mittendrin) werk.wartet = true;
+  if (lief === 'updates') werk.wartet = true;
+  const ohneSicherung = werk.fehlt;
+  werk.fehlt = lief === 'sichern';
   if (werk.an && werk.wartet) {
-    ladeWerk();
+    starteWerk('updates');
     kabel.getBoundingClientRect(); kabel.classList.add('an');
     sage(WERK.holt);
-  } else sage(mittendrin ? WERK.abbruch : werk.an ? WERK.an : WERK.aus);
+  } else sage(lief ? WERK['abbruch_' + lief] : !werk.an ? WERK.aus : ohneSicherung ? WERK.an_sichern : WERK.an);
   zeigeWerk();
 };
 zeigeWerk();
 
-let updateUhr = 0;
+let tunUhr = 0;
 const tue = k => {
-  clearTimeout(updateUhr);
-  if (haus.dataset.tun === k) k = '';
+  clearTimeout(tunUhr);
+  // Anrufen, Zeit und Blick schaltet ein zweiter Druck ab, Updates und Sichern beginnen dann von vorn
+  if (haus.dataset.tun === k && !TUN[k].laeuft) k = '';
   delete haus.dataset.tun;
   alle('#kabel path').forEach(p => p.classList.remove('an'));
   haus.getBoundingClientRect(); // Animationen von vorn beginnen
   if (k) {
     haus.dataset.tun = k;
-    alle('#kabel path').forEach(p => p.classList.toggle('an', TUN[k].kabel.includes(p.dataset.z) || (k === 'updates' && werk.an && p.dataset.z === 'werk')));
+    alle('#kabel path').forEach(p => p.classList.toggle('an', TUN[k].kabel.includes(p.dataset.z) || (TUN[k].laeuft && werk.an && p.dataset.z === 'werk')));
     huepf(haus.querySelector('#r-platz .tux'));
-    if (k === 'updates') {
-      if (werk.an) ladeWerk(); else werk.wartet = true;
-      zeigeWerk();
-      // Updates werden von selbst fertig, danach ist die Taste wieder frei
-      updateUhr = setTimeout(() => { delete haus.dataset.tun; alle('button', leiste).forEach(b => b.setAttribute('aria-pressed', false)) }, 3200);
+    werk.fehlt = k === 'sichern' && !werk.an;
+    if (k === 'updates' && !werk.an) werk.wartet = true;
+    if (TUN[k].laeuft) {
+      if (werk.an) starteWerk(k);
+      // Beides wird von selbst fertig, danach ist die Taste wieder frei
+      tunUhr = setTimeout(() => { delete haus.dataset.tun; alle('button', leiste).forEach(b => b.setAttribute('aria-pressed', false)) }, DAUER);
     }
-    sage(k === 'updates' && !werk.an ? WERK.vorgemerkt : TUN[k].text);
+    zeigeWerk();
+    sage(!werk.an && k === 'updates' ? WERK.vorgemerkt : werk.fehlt ? WERK.ohne : TUN[k].text);
   } else sage(RAUM.platz);
   alle('button', leiste).forEach(b => b.setAttribute('aria-pressed', b.dataset.tun === k));
 };
 leiste.addEventListener('click', e => { const b = e.target.closest('button'); if (b) tue(b.dataset.tun) });
 const besuche = r => {
   if (r.dataset.raum === 'werk') return schalteWerk();
-  if (haus.dataset.tun) tue(haus.dataset.tun);
+  if (haus.dataset.tun) tue('');
   sage(RAUM[r.dataset.raum]);
   const p = r.querySelector('.tux'); if (p) huepf(p);
 };
