@@ -187,10 +187,10 @@ details a{color:var(--ink)}
 /* Wer dahintersteckt */
 .warum{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .warum figure,.warum blockquote{margin:0}
-.warum p{margin-top:18px;font-size:20px;line-height:1.55;color:var(--leise)}
+.warum p{text-wrap:pretty;margin-top:18px;font-size:20px;line-height:1.55;color:var(--leise)}
 .warum figcaption{margin-top:22px;color:var(--leise)}.warum figcaption a{color:var(--ink);font-weight:700}
 .warum svg{display:block;width:100%}
-.warum text{font:600 21px InterV,sans-serif;fill:#fff;text-anchor:middle}
+.warum text{font:600 21px InterV,sans-serif;fill:#fff;text-anchor:middle}.warum .zeit{font-size:34px;font-weight:800;letter-spacing:-.03em}
 
 /* Installieren */
 .schritte{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,4vw,56px);counter-reset:s}
