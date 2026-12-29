@@ -31,7 +31,7 @@ alle('.pc', haus).forEach(g => {
     + `<g class="w-wartet"><circle cx="${x + b}" cy="${y}" r="12" fill="#ff7800"/><path d="M${x + b} ${y - 6}v6l4 3" fill="none" stroke="#241f31" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></g>` :
     bild('ruhe', ruhe)
     + bild('updates', laedt)
-    + bild('anruf', mit(['platz', 'kind']) ? flaeche(raum === 'kind' ? '#f7a14a' : '#8fd0f5') + `<g class="klingelt">${GESICHT(mx, my, 15)}</g>` : ruhe)
+    + bild('anruf', (raum === 'platz' ? '' : ruhe) + (mit(['platz', 'kind', 'wohn']) ? `<g class="ruf-${raum}">${flaeche(raum === 'platz' ? '#8fd0f5' : '#f7a14a')}<g class="klingelt">${GESICHT(mx, my, 15)}</g></g>` : ''))
     + bild('zeit', raum === 'kind' ? flaeche('#241f31') + `<rect x="${mx - 9}" y="${my - 3}" width="18" height="14" rx="3" fill="#ffb454"/><path d="M${mx - 5} ${my - 3}v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#ffb454" stroke-width="3"/>` : ruhe)
     + bild('blick', raum === 'platz' ? flaeche('#c64600') + spiel(x + 7, y + 7, .8) : raum === 'kind' ? spiel(x, y, 1) + `<rect x="${x + b - 21}" y="${y + 4}" width="17" height="8" rx="4" fill="#ff7800" stroke="#fff"/>` : ruhe)
     + bild('sichern', mit(['wohn', 'kind']) ? sichert : ruhe));
@@ -40,7 +40,7 @@ alle('.pc', haus).forEach(g => {
 const TUN = {
   updates: { laeuft: true, name: ['Updates', 'Updates'], kabel: ['wohn', 'kind', 'server'], bild: 'M12 4v11m-5-5 5 5 5-5M5 20h14',
     text: ['Updates für alle: erst ein PC, und wenn das klappt, der Rest. Vorher siehst du, was sich ändert.', 'Updates for everyone: first one PC, then the rest if it went well. You see what changes beforehand.'] },
-  anruf: { name: ['Anrufen', 'Call'], kabel: ['kind'], bild: 'M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z',
+  anruf: { name: ['Anrufen', 'Call'], kabel: [], bild: 'M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z',
     text: ['Papa ruft im Kinderzimmer an. Die Kamera dort geht erst an, wenn jemand auf „Annehmen“ klickt.', 'Dad calls the children’s room. The camera there only turns on when somebody clicks “Accept”.'] },
   zeit: { name: ['Zeit', 'Time'], kabel: ['kind'], bild: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18',
     text: ['Feierabend: Die Zeit für heute ist um, der Kinder-PC sperrt sich. Gute Nacht!', 'Time’s up for today and the child’s PC locks itself. Good night!'] },
@@ -109,17 +109,22 @@ const schalteWerk = () => {
 };
 zeigeWerk();
 
+// Angerufen wird nur, wo jemand sitzt: erst das Kinderzimmer, beim zweiten Druck das Wohnzimmer. Keller und Werkstatt klingeln nie.
+const WOHN_RUF = ['Jetzt klingelt es im Wohnzimmer. Dort sitzt jemand Erwachsenes, also gilt auch ein Nein.', 'Now it rings in the living room. An adult sits there, so a no counts, too.'];
+const SERVER_RUF = ['Den Heimserver muss man nicht anrufen, der brummt sowieso nur.', 'No need to call the home server, all it does is hum.'];
 let tunUhr = 0;
 const tue = k => {
   clearTimeout(tunUhr);
-  // Anrufen, Zeit und Blick schaltet ein zweiter Druck ab, Updates und Sichern beginnen dann von vorn
-  if (haus.dataset.tun === k && !TUN[k].laeuft) k = '';
+  // Anrufen, Zeit und Blick schaltet ein weiterer Druck ab, Updates und Sichern beginnen dann von vorn
+  const wen = k !== 'anruf' ? '' : haus.dataset.tun !== k ? 'kind' : haus.dataset.wen === 'kind' ? 'wohn' : '';
+  if (haus.dataset.tun === k && !TUN[k].laeuft && !wen) k = '';
   delete haus.dataset.tun;
+  haus.dataset.wen = wen;
   alle('#kabel path').forEach(p => p.classList.remove('an'));
   haus.getBoundingClientRect(); // Animationen von vorn beginnen
   if (k) {
     haus.dataset.tun = k;
-    alle('#kabel path').forEach(p => p.classList.toggle('an', TUN[k].kabel.includes(p.dataset.z) || (TUN[k].laeuft && werk.an && p.dataset.z === 'werk')));
+    alle('#kabel path').forEach(p => p.classList.toggle('an', p.dataset.z === wen || TUN[k].kabel.includes(p.dataset.z) || (p.dataset.z === 'werk' && werk.an && !!TUN[k].laeuft)));
     huepf(haus.querySelector('#r-platz .tux'));
     werk.fehlt = k === 'sichern' && !werk.an;
     if (k === 'updates' && !werk.an) werk.wartet = true;
@@ -129,15 +134,16 @@ const tue = k => {
       tunUhr = setTimeout(() => { delete haus.dataset.tun; alle('button', leiste).forEach(b => b.setAttribute('aria-pressed', false)) }, DAUER);
     }
     zeigeWerk();
-    sage(!werk.an && k === 'updates' ? WERK.vorgemerkt : werk.fehlt ? WERK.ohne : TUN[k].text);
+    sage(!werk.an && k === 'updates' ? WERK.vorgemerkt : werk.fehlt ? WERK.ohne : wen === 'wohn' ? WOHN_RUF : TUN[k].text);
   } else sage(RAUM.platz);
   alle('button', leiste).forEach(b => b.setAttribute('aria-pressed', b.dataset.tun === k));
 };
 leiste.addEventListener('click', e => { const b = e.target.closest('button'); if (b) tue(b.dataset.tun) });
 const besuche = r => {
   if (r.dataset.raum === 'werk') return schalteWerk();
+  const ruft = haus.dataset.tun === 'anruf';
   if (haus.dataset.tun) tue('');
-  sage(RAUM[r.dataset.raum]);
+  sage(ruft && r.dataset.raum === 'server' ? SERVER_RUF : RAUM[r.dataset.raum]);
   const p = r.querySelector('.tux'); if (p) huepf(p);
 };
 alle('.raum', haus).forEach(r => {

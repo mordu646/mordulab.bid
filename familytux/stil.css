@@ -69,6 +69,7 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;font
 @keyframes strom{0%{stroke-dasharray:0 1;opacity:1}55%{stroke-dasharray:1 1;opacity:1}100%{stroke-dasharray:1 1;opacity:0}}
 .bild{display:none}
 #haus:not([data-tun]) .b-ruhe,#haus[data-tun=updates] .b-updates,#haus[data-tun=anruf] .b-anruf,#haus[data-tun=zeit] .b-zeit,#haus[data-tun=blick] .b-blick,#haus[data-tun=sichern] .b-sichern{display:inline}
+#haus[data-wen=kind] .ruf-wohn,#haus[data-wen=wohn] .ruf-kind{display:none}
 .w,.w-wartet,.w-fehlt{display:none}
 #haus[data-werk=aus] .w-aus,#haus[data-werk=an] .w-an,#haus[data-werk=updates] .w-updates,#haus[data-werk=sichern] .w-sichern,#haus.wartet .w-wartet,#haus.fehlt .w-fehlt{display:inline}
 .w-kachel{fill:#2ec27e}#haus[data-werk=aus] .w-kachel{fill:#e01b24}
