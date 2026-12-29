@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="light">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <title>FamilyTux</title>
-<meta name="claude:search" content="Product homepage for FamilyTux, a GNOME app that looks after a family's Linux PCs and manages children's screen time. An illustrated house with penguins can be clicked to try updates, calls and screen time, an age slider shows who may refuse remote control, and a light switch turns day into night. In German and English.">
+<meta name="claude:search" content="Product homepage for FamilyTux, a GNOME app that looks after a family's Linux PCs and manages children's screen time. An illustrated house with penguins can be clicked to try updates, calls and screen time, an age slider shows who may refuse remote control, on black with a warm glow and pixel moths. In German and English.">
 <meta name="description" content="FamilyTux regelt die Bildschirmzeit der Kinder und pflegt die Linux-PCs der ganzen Familie, alles von einem Platz aus. Freie Software für Fedora und GNOME.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://mordulab.bid/familytux/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mordulab.bid/familytux/">
 <meta property="og:title" content="FamilyTux">
@@ -16,13 +17,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="stil.css?v=9b966c9621">
+<link rel="stylesheet" href="stil.css?v=a58dd0b3dc">
 <script>
-// Sprache und Licht vor dem ersten Zeichnen festlegen, damit nichts umspringt
-{ const d = document.documentElement; let l, t;
-  try { l = localStorage.getItem('sprache'); t = localStorage.getItem('licht') } catch {}
-  d.lang = l || (/^de/.test(navigator.language) ? 'de' : 'en');
-  d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }
+// Sprache vor dem ersten Zeichnen festlegen, damit nichts umspringt
+{ const d = document.documentElement; let l;
+  try { l = localStorage.getItem('sprache') } catch {}
+  d.lang = l || (/^de/.test(navigator.language) ? 'de' : 'en') }
 </script>
 </head>
 <body>
@@ -33,7 +33,6 @@
   <a class="weg" href="#funktionen"><span lang="de">Funktionen</span><span lang="en">Features</span></a>
   <a class="weg" href="#sicherheit"><span lang="de">Sicherheit</span><span lang="en">Security</span></a>
   <button id="sprache" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button>
-  <button id="licht" type="button" role="switch" aria-checked="false" aria-label="Nacht / Night"><i></i></button>
   <a class="knopf klein" href="#start"><span lang="de">Installieren</span><span lang="en">Install</span></a>
 </nav>
 
@@ -56,9 +55,9 @@
     <svg id="haus" viewBox="0 0 600 610" role="group" aria-label="Haus der Familie / The family’s house">
       <defs>
         <symbol id="tux" viewBox="26 44 48 70">
-          <path class="fl" d="M37 68Q25 78 26.500 92Q28 97 32 92L38 82ZM63 68Q75 78 73.500 92Q72 97 68 92L62 82Z" fill="#241f31"/>
-          <path d="M50 46C36 46 34 60 34 72C34 82 28 88 28 98C28 108 38 110 50 110C62 110 72 108 72 98C72 88 66 82 66 72C66 60 64 46 50 46Z" fill="#241f31"/>
-          <path d="M50 46C57 46 62 50 64 57C60 53 55 51 50 51S40 53 36 57C38 50 43 46 50 46Z" fill="#4a4358"/>
+          <path class="fl" d="M37 68Q25 78 26.500 92Q28 97 32 92L38 82ZM63 68Q75 78 73.500 92Q72 97 68 92L62 82Z" fill="var(--fell,#241f31)"/>
+          <path d="M50 46C36 46 34 60 34 72C34 82 28 88 28 98C28 108 38 110 50 110C62 110 72 108 72 98C72 88 66 82 66 72C66 60 64 46 50 46Z" fill="var(--fell,#241f31)"/>
+          <path d="M50 46C57 46 62 50 64 57C60 53 55 51 50 51S40 53 36 57C38 50 43 46 50 46Z" fill="var(--fell2,#4a4358)"/>
           <path d="M50 66C41 66 38 78 38 90C38 101 43 105 50 105C57 105 62 101 62 90C62 78 59 66 50 66Z" fill="#fff"/>
           <path d="M50 105C57 105 62 101 62 90C62 82 60.500 74 57 69C59 84 56 98 43 103C45 104.500 47 105 50 105Z" fill="#e3deec"/>
           <circle cx="44.500" cy="59" r="4.700" fill="#fff"/><circle cx="55.500" cy="59" r="4.700" fill="#fff"/>
@@ -283,6 +282,6 @@ sudo dnf install familytux</pre><button type="button" id="kopieren"></button></d
     <a href="https://mordulab.bid/datenschutz.html"><span lang="de">Datenschutz und Haftung</span><span lang="en">Privacy and liability</span></a>
   </div>
 </footer>
-<script src="haus.js?v=55a1da7874"></script>
+<script src="haus.js?v=b0202e6d99"></script>
 </body>
 </html>

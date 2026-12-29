@@ -184,7 +184,7 @@ neuzeichnen.push(() => zahlen.setAttribute('aria-label', t(['Zahlen vergleichen'
   document.querySelector('footer').addEventListener('pointerdown', ruf);
 }
 
-/* ---------- Nachtfalter von mordulab.bid: nur bei Nacht, nur wenn sich der Zeiger bewegt ---------- */
+/* ---------- Nachtfalter von mordulab.bid: nur wenn sich der Zeiger bewegt ---------- */
 {
   const buehne = $('oben'), cv = $('falter'), cx = cv.getContext('2d');
   const BILDER = [['1.....1', '11...11', '.11211.', '..121..', '.11211.', '.1...1.'], ['.......', '..1.1..', '..121..', '..121..', '..121..', '...2...']];
@@ -193,7 +193,6 @@ neuzeichnen.push(() => zahlen.setAttribute('aria-label', t(['Zahlen vergleichen'
   const masse = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = buehne.clientWidth * d; cv.height = buehne.clientHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); zeichne(0) };
   const zeichne = zeit => {
     cx.clearRect(0, 0, buehne.clientWidth, buehne.clientHeight);
-    if (wurzel.dataset.theme !== 'dark') return;
     schar.forEach((m, i) => BILDER[Math.floor(zeit / 90 + i) % 2].forEach((zl, y) => [...zl].forEach((p, x) => {
       if (p === '.') return;
       cx.fillStyle = p === '2' ? '#7a5a3a' : m.f;
@@ -201,7 +200,7 @@ neuzeichnen.push(() => zahlen.setAttribute('aria-label', t(['Zahlen vergleichen'
     })));
   };
   const flieg = zeit => {
-    if (zeit > bis || wurzel.dataset.theme !== 'dark') { an = false; zeichne(0); return }
+    if (zeit > bis) { an = false; zeichne(0); return }
     schar.forEach((m, i) => {
       m.w += .02 + i % 5 * .004;
       const zx = maus.x + Math.cos(m.w * 1.7 + i) * m.r, zy = maus.y + Math.sin(m.w * 2.1 + i) * m.r * .8;
@@ -217,7 +216,6 @@ neuzeichnen.push(() => zahlen.setAttribute('aria-label', t(['Zahlen vergleichen'
     maus = { x: e.clientX - r.left, y: e.clientY - r.top }; bis = performance.now() + 2500;
     if (!an && !ruhig) { an = true; requestAnimationFrame(flieg) }
   });
-  neuzeichnen.push(() => zeichne(0));
 }
 
 /* Ganz oben bleibt die Leiste durchsichtig */
@@ -226,13 +224,8 @@ const rolle = () => nav.classList.toggle('oben', scrollY < 12);
 addEventListener('scroll', rolle, { passive: true });
 rolle();
 
-/* ---------- Sprache und Licht ---------- */
-const alles = () => {
-  neuzeichnen.forEach(f => f());
-  $('licht').setAttribute('aria-checked', wurzel.dataset.theme === 'dark');
-  $('licht').setAttribute('aria-label', t(['Nacht', 'Night']));
-};
+/* ---------- Sprache ---------- */
+const alles = () => neuzeichnen.forEach(f => f());
 $('sprache').addEventListener('click', () => { wurzel.lang = wurzel.lang === 'de' ? 'en' : 'de'; merke('sprache', wurzel.lang); alles() });
-$('licht').addEventListener('click', () => { wurzel.dataset.theme = wurzel.dataset.theme === 'dark' ? 'light' : 'dark'; merke('licht', wurzel.dataset.theme); alles() });
 alles();
 }
