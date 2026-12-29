@@ -181,7 +181,11 @@ details a{color:var(--ink)}
 .bald{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .bald svg{display:block;width:100%}
 .bald p{margin-top:16px;color:var(--leise);font-size:19px}.bald a{color:var(--ink)}
-.bald ul{display:grid;gap:22px;margin:26px 0}.bald li{color:var(--leise)}.bald h3{margin-bottom:4px;color:var(--ink)}
+.bald ul{display:grid;gap:22px;margin:26px 0}.bald li{position:relative;padding-left:46px;color:var(--leise)}
+.bald li::before{content:'';position:absolute;left:0;top:0;width:28px;height:28px;border:3px solid var(--orange);border-radius:8px}
+.bald .fertig::before{border-color:var(--gruen);background:var(--gruen)}
+.bald .fertig::after{content:'';position:absolute;left:10px;top:5px;width:8px;height:14px;border:solid #06210f;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.bald h3{margin-bottom:4px;color:var(--ink)}
 .weg-linie{fill:none;stroke:#ffe27a;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 14}
 
 /* Wer dahintersteckt */

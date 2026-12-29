@@ -17,7 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="stil.css?v=bb392c2381">
+<link rel="stylesheet" href="stil.css?v=52cca87845">
 <script>
 // Sprache vor dem ersten Zeichnen festlegen, damit nichts umspringt
 { const d = document.documentElement; let l;
@@ -223,8 +223,8 @@
     </ul>
     <aside>
       <h3 lang="de">Gut zu wissen</h3><h3 lang="en">Good to know</h3>
-      <p lang="de">Wer deinen SSH-Schlüssel und dein Passwort hat, hat die PCs in der Hand. Verschlüssele dein Gerät und sperre deinen Bildschirm. Probier FamilyTux zuerst an einem PC aus, auf den du verzichten kannst.</p>
-      <p lang="en">Whoever has your SSH key and your password controls the PCs. Encrypt your device and lock your screen. Try FamilyTux first on a PC you can do without.</p>
+      <p lang="de">Wer deinen SSH-Schlüssel und dein Passwort hat, hat die PCs in der Hand. Verschlüssele dein Gerät, sperre deinen Bildschirm und gib deinem Schlüssel in FamilyTux eine Passphrase. Probier FamilyTux zuerst an einem PC aus, auf den du verzichten kannst.</p>
+      <p lang="en">Whoever has your SSH key and your password controls the PCs. Encrypt your device, lock your screen and give your key a passphrase in FamilyTux. Try FamilyTux first on a PC you can do without.</p>
       <p lang="de">Unterstützt werden Fedora, Debian und Ubuntu. Auf echten Geräten erprobt ist bisher Fedora Workstation 45 mit GNOME. Die PCs müssen im selben Netz sein.</p>
       <p lang="en">Fedora, Debian and Ubuntu are supported. So far, only Fedora Workstation 45 with GNOME has been tested on real devices. The PCs have to be on the same network.</p>
       <a lang="de" href="https://github.com/mordu646/familytux/blob/main/README.de.md#sicherheit">Alles zur Sicherheit</a><a lang="en" href="https://github.com/mordu646/familytux#security">All about security</a>
@@ -315,13 +315,11 @@ sudo dnf install familytux</pre><button type="button" id="kopieren"></button></d
       <path d="M506 222h38v44h-38z" fill="#3584e4"/><path d="M506 236h38v5h-38z" fill="#1a5fb4"/><path d="M517 222v-10h16v10" fill="none" stroke="#c9c3d6" stroke-width="4"/>
     </svg>
     <div>
-      <h2 lang="de">Was als Nächstes kommt</h2><h2 lang="en">What comes next</h2>
-      <p lang="de">Noch nicht gebaut, aber auf der Liste:</p>
-      <p lang="en">Not built yet, but on the list:</p>
+      <h2 lang="de">Was kommt und was schon da ist</h2><h2 lang="en">What is coming and what is here</h2>
       <ul>
-        <li><h3 lang="de">Helfen von unterwegs</h3><h3 lang="en">Helping on the go</h3><span lang="de">Heute müssen alle PCs im selben Netz sein. Künftig geht es auch über WireGuard, eine verschlüsselte Verbindung nach Hause. Schlüssel und Adressen richtet FamilyTux ein.</span><span lang="en">Today, all PCs have to be on the same network. In future it will also work through WireGuard, an encrypted connection to your home. FamilyTux sets up the keys and addresses.</span></li>
-        <li><h3 lang="de">SSH nur noch mit Schlüssel</h3><h3 lang="en">SSH with a key only</h3><span lang="de">Ein Schalter stellt auf betreuten PCs die Anmeldung per Passwort über das Netz ab.</span><span lang="en">A switch turns off logging in over the network with a password on the PCs you look after.</span></li>
-        <li><h3 lang="de">Passphrase für den Schlüssel</h3><h3 lang="en">A passphrase for the key</h3><span lang="de">Ein zusätzliches Passwort schützt deinen Schlüssel. Wer nur die Datei kopiert, kann nichts damit anfangen.</span><span lang="en">An extra password protects your key. Copying the file alone is of no use to anybody.</span></li>
+        <li><h3 lang="de">Helfen von unterwegs</h3><h3 lang="en">Helping on the go</h3><span lang="de">Heute müssen alle PCs im selben Netz sein. Geplant ist der Zugriff über WireGuard, eine verschlüsselte Verbindung nach Hause. Schlüssel und Adressen richtet FamilyTux dann ein.</span><span lang="en">Today, all PCs have to be on the same network. The plan is access through WireGuard, an encrypted connection to your home. FamilyTux will then set up the keys and addresses.</span></li>
+        <li class="fertig"><h3 lang="de">SSH nur mit Schlüssel</h3><h3 lang="en">SSH with a key only</h3><span lang="de">Neu in 0.22: Ein Schalter je PC stellt die Anmeldung per Passwort über das Netz ab. Vorher und nachher prüft FamilyTux, ob es selbst noch hineinkommt.</span><span lang="en">New in 0.22: a switch for each PC turns off logging in over the network with a password. FamilyTux checks before and after that it can still get in.</span></li>
+        <li class="fertig"><h3 lang="de">Passphrase für den Schlüssel</h3><h3 lang="en">A passphrase for the key</h3><span lang="de">Neu in 0.22: Wer nur die Datei mit deinem Schlüssel kopiert, kann damit nichts anfangen. Auf Wunsch merkt sich der Schlüsselbund die Passphrase.</span><span lang="en">New in 0.22: copying the file with your key alone is of no use to anybody. If you like, the keyring remembers the passphrase.</span></li>
       </ul>
       <p lang="de">Fehlt dir etwas? <a href="https://github.com/mordu646/familytux/issues/new/choose">Schreib deinen Wunsch auf GitHub</a>.</p>
       <p lang="en">Missing something? <a href="https://github.com/mordu646/familytux/issues/new/choose">Post your wish on GitHub</a>.</p>
@@ -373,6 +371,6 @@ sudo dnf install familytux</pre><button type="button" id="kopieren"></button></d
     <a href="https://mordulab.bid/datenschutz.html"><span lang="de">Datenschutz und Haftung</span><span lang="en">Privacy and liability</span></a>
   </div>
 </footer>
-<script src="haus.js?v=d0d0101cff"></script>
+<script src="haus.js?v=08d6418e63"></script>
 </body>
 </html>
