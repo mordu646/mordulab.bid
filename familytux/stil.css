@@ -181,6 +181,7 @@ details a{color:var(--ink)}
 .bald{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .bald svg{display:block;width:100%}
 .bald p{margin-top:16px;color:var(--leise);font-size:19px}.bald a{color:var(--ink)}
+.bald ul{display:grid;gap:22px;margin:26px 0}.bald li{color:var(--leise)}.bald h3{margin-bottom:4px;color:var(--ink)}
 .weg-linie{fill:none;stroke:#ffe27a;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 14}
 
 /* Wer dahintersteckt */
