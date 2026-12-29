@@ -17,7 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="stil.css?v=52cca87845">
+<link rel="stylesheet" href="stil.css?v=010a78cdf8">
 <script>
 // Sprache vor dem ersten Zeichnen festlegen, damit nichts umspringt
 { const d = document.documentElement; let l;
@@ -40,6 +40,7 @@
 <main id="inhalt">
 <header id="oben">
   <canvas id="falter" aria-hidden="true"></canvas>
+  <canvas id="feuerwerk" aria-hidden="true" hidden></canvas>
   <div class="worte">
     <h1>FamilyTux</h1>
     <p class="satz" lang="de">Alle Linux-PCs der Familie, von einem Platz aus.</p>
@@ -53,6 +54,16 @@
     </p>
   </div>
   <div class="heim">
+    <svg class="himmel" id="himmel" viewBox="0 0 600 610" aria-hidden="true">
+      <defs>
+        <radialGradient id="sonnenschein"><stop stop-color="#ffb347" stop-opacity=".75"/><stop offset=".4" stop-color="#ff8a2c" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a2c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mondschein"><stop stop-color="#cfd8ff" stop-opacity=".42"/><stop offset="1" stop-color="#8d8cf0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sonne-f" x2="0" y2="1"><stop stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9d3d"/></linearGradient>
+      </defs>
+      <g id="sterne" fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="2.500" stroke-opacity=".75" d="M23 17h.1M168 273h.1M-542 -23h.1M457 -12h.1M108 238h.1M-522 199h.1M-201 -41h.1M-464 162h.1M216 -25h.1M-148 -14h.1M488 157h.1M-519 229h.1M-387 54h.1M651 261h.1M553 -29h.1M541 239h.1M172 -35h.1M-188 -37h.1M500 8h.1M-47 154h.1M-345 216h.1M-399 232h.1M-9 226h.1M-270 -8h.1M551 232h.1M-256 130h.1M-441 220h.1M-512 228h.1M-518 256h.1M-219 194h.1M448 158h.1M3 178h.1M559 172h.1M100 93h.1M-132 32h.1M-141 -19h.1M536 93h.1M435 193h.1M63 313h.1M279 87h.1M607 -23h.1M-399 202h.1M216 24h.1M60 17h.1M361 155h.1M-560 282h.1"/><path stroke-width="4.500" d="M-482 225h.1M533 100h.1M56 295h.1M77 244h.1M377 236h.1M294 -25h.1M-449 78h.1M330 296h.1M-507 -29h.1M-6 271h.1M543 288h.1M272 85h.1M150 282h.1"/></g>
+      <g id="mond"><circle r="120" fill="url(#mondschein)"/><path d="M12-29A31 31 0 1 0 29 13A25 25 0 0 1 12-29Z" fill="#fff3cf"/></g>
+      <g id="sonne"><circle r="250" fill="url(#sonnenschein)"/><circle r="46" fill="url(#sonne-f)"/></g>
+    </svg>
     <svg id="haus" viewBox="0 0 600 610" role="group" aria-label="Haus der Familie / The family’s house">
       <defs>
         <symbol id="tux" viewBox="26 44 48 70">
@@ -65,6 +76,11 @@
           <circle cx="45.500" cy="59.500" r="2.200" fill="#241f31"/><circle cx="54.500" cy="59.500" r="2.200" fill="#241f31"/>
           <path d="M44 65Q50 61 56 65Q50 72 44 65Z" fill="#f8c53a"/>
           <ellipse cx="41" cy="109" rx="9" ry="3.500" fill="#f8c53a"/><ellipse cx="59" cy="109" rx="9" ry="3.500" fill="#f8c53a"/>
+        </symbol>
+        <symbol id="lider" viewBox="26 44 48 70">
+          <circle cx="44.500" cy="58.500" r="5.300" fill="#4a4358"/><circle cx="55.500" cy="58.500" r="5.300" fill="#4a4358"/>
+          <path d="M41 59.500q3.500 3 7 0M52 59.500q3.500 3 7 0" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/>
+          <path d="M44 65Q50 61 56 65Q50 72 44 65Z" fill="#f8c53a"/>
         </symbol>
         <linearGradient id="wand" x1="0" x2="1"><stop stop-color="#ff8a1f"/><stop offset="1" stop-color="#f26a00"/></linearGradient>
       </defs>
@@ -79,28 +95,30 @@
         <path class="innen" d="M300 66L484 222H116Z"/>
         <path class="boden" d="M130 210H470L484 222H116Z"/>
         <path d="M276 206h122v7H276zM284 213h6v9h-6zM384 213h6v9h-6z" fill="#8a4b22"/>
-        <g class="tux"><use href="#tux" x="206" y="143" width="54" height="79"/>
+        <g class="tux"><use href="#tux" x="206" y="143" width="54" height="79"/><use href="#lider" class="lid" x="206" y="143" width="54" height="79"/>
         <path d="M212 175q21 9 42 0l1 8q-22 9-44 0zM246 181l9-2 3 18-9 1z" fill="#d6336c" pointer-events="none"/></g>
         <g class="pc" data-x="300" data-y="150" data-b="74" data-h="46"></g>
+        <text class="zzz" x="248" y="146">z<tspan dx="2" dy="-9" font-size="21">z</tspan><tspan dx="2" dy="-11" font-size="26">z</tspan></text>
       </g>
       <g class="raum" data-raum="wohn" tabindex="0" role="button">
         <path class="innen" d="M86 262h206v144H86z"/><path class="boden" d="M86 392h206v14H86z"/>
         <path d="M106 280h44v32h-44z" fill="#fff"/><path d="M109 283h38v26h-38z" fill="#8fd0f5"/><path d="M109 309l12-14 9 8 7-6 10 12z" fill="#57a86b"/>
         <path d="M92 350q0-12 12-12h52q12 0 12 12v44H92z" fill="#6f58b8"/><path d="M88 362q0-8 8-8t8 8v32H88zM156 362q0-8 8-8t8 8v32h-16z" fill="#8570cb"/><path d="M104 372h52v22h-52z" fill="#8570cb"/>
-        <g class="tux"><use href="#tux" x="110" y="326" width="40" height="58"/>
+        <g class="tux"><use href="#tux" x="110" y="326" width="40" height="58"/><use href="#lider" class="lid" x="110" y="326" width="40" height="58"/>
         <g fill="none" stroke="#c9a227" stroke-width="1.700" pointer-events="none"><circle cx="125.500" cy="338.500" r="4.800"/><circle cx="135" cy="338.500" r="4.800"/></g></g>
         <path d="M186 376h96v7h-96zM192 383h6v12h-6zM270 383h6v12h-6z" fill="#8a4b22"/>
         <g class="pc" data-x="198" data-y="316" data-b="74" data-h="48"></g>
+        <text class="zzz" x="148" y="330">z<tspan dx="2" dy="-9" font-size="21">z</tspan><tspan dx="2" dy="-11" font-size="26">z</tspan></text>
       </g>
       <g class="raum" id="r-kind" data-raum="kind" tabindex="0" role="button">
         <path class="innen" d="M308 262h206v144H308z"/><path class="boden" d="M308 392h206v14H308z"/>
         <path d="M452 276h46v54h-46z" fill="#26306b"/><path d="M475 284q9 9 6 24h-12q-3-15 6-24z" fill="#fff"/><circle cx="475" cy="297" r="3" fill="#ff7800"/><path d="M471 309h8l-4 10z" fill="#f8c53a"/><circle cx="460" cy="286" r="1.300" fill="#fff"/><circle cx="491" cy="318" r="1.300" fill="#fff"/><circle cx="490" cy="290" r="1.300" fill="#fff"/>
         <path d="M480 378h16v16h-16z" fill="#e5484d"/><path d="M497 378h14v16h-14z" fill="#3584e4"/><path d="M488 362h16v16h-16z" fill="#f8c53a"/>
-        <use href="#tux" class="tux" x="430" y="348" width="32" height="46"/>
+        <g class="tux"><use href="#tux" x="430" y="348" width="32" height="46"/><use href="#lider" class="lid" x="430" y="348" width="32" height="46"/></g>
         <path d="M322 376h96v7h-96zM328 383h6v12h-6zM406 383h6v12h-6z" fill="#8a4b22"/>
         <g class="pc" data-x="334" data-y="316" data-b="74" data-h="48"></g>
         <path class="dunkel" d="M308 262h206v144H308z"/>
-        <text class="zzz" x="462" y="350">z z z</text>
+        <text class="zzz" x="458" y="352">z<tspan dx="2" dy="-9" font-size="21">z</tspan><tspan dx="2" dy="-11" font-size="26">z</tspan></text>
       </g>
       <g class="raum" data-raum="server" tabindex="0" role="button">
         <path class="innen" d="M86 422h206v152H86z"/><path class="boden" d="M86 560h206v14H86z"/>
@@ -111,6 +129,8 @@
         <g fill="#3d3548"><path d="M203 446h54v20h-54zM203 471h54v20h-54zM203 496h54v20h-54zM203 521h54v20h-54z"/></g>
         <g class="led"><circle cx="211" cy="456" r="3"/><circle cx="221" cy="456" r="3"/><circle cx="211" cy="481" r="3"/><circle cx="221" cy="481" r="3"/><circle cx="211" cy="506" r="3"/><circle cx="221" cy="506" r="3"/><circle cx="211" cy="531" r="3"/><circle cx="221" cy="531" r="3"/></g>
         <g stroke="#6b6179" stroke-width="2"><path d="M232 456h18M232 481h18M232 506h18M232 531h18"/></g>
+        <g class="w-wartet"><circle cx="272" cy="438" r="12" fill="#ff7800"/><path d="M272 432v6l4 3" fill="none" stroke="#241f31" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g class="w-fehlt"><circle cx="196" cy="438" r="12" fill="#e01b24"/><path d="M196 432v7M196 443.500v.1" stroke="#fff" stroke-width="3.200" stroke-linecap="round"/></g>
       </g>
       <g class="raum" data-raum="werk" tabindex="0" role="button">
         <path class="innen" d="M308 422h206v152H308z"/><path class="boden" d="M308 560h206v14H308z"/>
@@ -126,6 +146,7 @@
     </svg>
     <p id="meldung" role="status"></p>
     <div class="touchbar" id="touchbar" role="group" aria-label="Touch Bar"></div>
+    <button type="button" id="ruhe" aria-pressed="false" hidden><span lang="de">Feuerwerk anhalten</span><span lang="en">Pause fireworks</span></button>
   </div>
   <svg class="schnee" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 96Q220 10 520 70T1040 60T1440 40V220H0Z"/><path class="h2" d="M0 150Q300 80 640 128T1440 104V220H0Z"/></svg>
 </header>
@@ -371,6 +392,6 @@ sudo dnf install familytux</pre><button type="button" id="kopieren"></button></d
     <a href="https://mordulab.bid/datenschutz.html"><span lang="de">Datenschutz und Haftung</span><span lang="en">Privacy and liability</span></a>
   </div>
 </footer>
-<script src="haus.js?v=08d6418e63"></script>
+<script src="haus.js?v=1d01281944"></script>
 </body>
 </html>

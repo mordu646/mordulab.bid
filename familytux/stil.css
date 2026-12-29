@@ -52,17 +52,35 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;font
 .schatten{fill:#0009}
 .innen{fill:var(--innen)}.boden{fill:var(--boden)}
 .raum{cursor:pointer;outline:none}
-.raum:hover .innen,.raum:focus-visible .innen{fill:#fff0c9}
+.raum[data-licht]:hover .innen,.raum[data-licht]:focus-visible .innen{fill:#fff0c9}
 .raum:focus-visible .innen{stroke:var(--blau);stroke-width:5}
 .tux{transform-box:fill-box;transform-origin:50% 100%}
 .huepf{animation:huepf .55s cubic-bezier(.3,.6,.4,1)}
 @keyframes huepf{20%{transform:scale(1.12,.86)}55%{transform:translateY(-20px) scale(.94,1.08)}85%{transform:scale(1.08,.92)}}
 .dunkel{fill:#1a1430;opacity:0;pointer-events:none;transition:opacity .6s}
-.zzz{font:700 17px InterV,sans-serif;fill:#fff;opacity:0;transition:opacity .6s .3s}
-#haus[data-tun=zeit] .dunkel{opacity:.68}#haus[data-tun=zeit] .zzz{opacity:1}
+.zzz{font:700 16px InterV,sans-serif;fill:#fff;opacity:0;pointer-events:none;transition:opacity .6s .3s}
+.schlaeft .zzz{opacity:1;animation:schnarchen 3.4s ease-in-out 4}
+@keyframes schnarchen{50%{transform:translate(5px,-7px)}}
+.lid{display:none}.schlaeft .lid{display:inline}
+.schlaeft .b-ruhe{display:none!important}
+
+/* Himmel und Lichter folgen der Uhr (haus.js). Der Himmel liegt genau hinter dem Haus. */
+.heim{position:relative}
+.himmel{position:absolute;z-index:-3;left:0;top:0;width:100%;max-height:calc(100vh - 270px);min-height:360px;overflow:visible;pointer-events:none}
+#feuerwerk{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.innen{transition:fill .8s}
+.dunst{fill:#1c1445;opacity:0;pointer-events:none;transition:opacity .8s}
+.raum[data-licht=tag] .innen{fill:#f7e7cf}
+.raum[data-licht=aus] .dunst{opacity:.72}.raum[data-licht=aus]:hover .dunst{opacity:.25}
+#ruhe{display:block;min-height:44px;margin:12px auto 0;padding:0 20px;border:1px solid #ffffff40;border-radius:22px;background:#0009;font-size:14px;position:relative;z-index:3}
+#ruhe[hidden]{display:none}#ruhe[aria-pressed=true]{background:#fff;color:#000}
+#haus[data-tun=zeit] .dunkel{opacity:.68}
 .led{fill:#33d17a}
-#haus[data-tun=updates] .led circle{animation:led .3s steps(2) 8 alternate}
+#haus[data-server=updates] .led circle,#haus[data-server=sichern] .led circle{animation:led .3s steps(2) 10 alternate}
 .led circle:nth-child(3n){animation-delay:.12s!important}.led circle:nth-child(3n+1){animation-delay:.2s!important}
+.blinkt .led circle{animation:blinken .28s steps(1) 6!important}
+@keyframes blinken{0%{fill:#ff4f6d}34%{fill:#f8e45c}67%{fill:#62a0ea}}
+#haus[data-server=aus] .led{fill:#4b4358}
 @keyframes led{to{fill:#f8e45c}}
 #kabel path{stroke:#ffe27a;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 1;opacity:0}
 #kabel path.an{animation:strom 1.5s ease-in-out}
@@ -71,8 +89,9 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;font
 #haus:not([data-tun]) .b-ruhe,#haus[data-tun=updates] .b-updates,#haus[data-tun=anruf] .b-anruf,#haus[data-tun=zeit] .b-zeit,#haus[data-tun=blick] .b-blick,#haus[data-tun=sichern] .b-sichern{display:inline}
 #haus[data-wen=kind] .ruf-wohn,#haus[data-wen=wohn] .ruf-kind{display:none}
 .w,.w-wartet,.w-fehlt{display:none}
-#haus[data-werk=aus] .w-aus,#haus[data-werk=an] .w-an,#haus[data-werk=updates] .w-updates,#haus[data-werk=sichern] .w-sichern,#haus.wartet .w-wartet,#haus.fehlt .w-fehlt{display:inline}
+#haus[data-werk=aus] .w-aus,#haus[data-werk=an] .w-an,#haus[data-werk=updates] .w-updates,#haus[data-werk=sichern] .w-sichern,.wartet .w-wartet,.fehlt .w-fehlt{display:inline}
 .w-kachel{fill:#2ec27e}#haus[data-werk=aus] .w-kachel{fill:#e01b24}
+.s-kachel{fill:#2ec27e}#haus[data-server=aus] .s-kachel{fill:#e01b24}
 .fuellt{transform-box:fill-box;transform-origin:0 50%;animation:fuellt 1.8s ease-out both}
 @keyframes fuellt{from{transform:scaleX(0)}}
 .klingelt{transform-box:fill-box;transform-origin:50% 50%;animation:klingel .13s 12 alternate}
@@ -220,7 +239,7 @@ footer{background:var(--flach)}
   .weg{display:none!important}
   header{grid-template-columns:minmax(0,1fr);min-height:0;gap:20px;padding-top:100px;padding-bottom:44px}
   .schnee{height:13%}
-  #haus{max-height:none;min-height:0}
+  #haus,.himmel{max-height:none;min-height:0}
   .paar,.alter,.spalten,.schritte,.fragen,.bald,.warum{grid-template-columns:minmax(0,1fr)}
   .drei{grid-template-columns:minmax(0,1fr)}
   .fragen>:first-child{position:static}
