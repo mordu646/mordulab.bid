@@ -162,6 +162,34 @@ dt{font-weight:700}
 aside{padding:clamp(24px,3vw,38px);border-radius:26px;background:var(--orange);color:#241f31}
 aside h3{font-size:24px;margin-bottom:12px}aside p{margin-bottom:14px}aside a{font-weight:700}
 
+/* Häufige Fragen */
+.fragen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.fragen>:first-child{position:sticky;top:104px}
+.fragen h2~p{margin-top:16px;color:var(--leise);font-size:19px}
+details{border-top:1px solid var(--linie)}details:last-child{border-bottom:1px solid var(--linie)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;padding:12px 0;font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.015em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';flex:none;width:9px;height:9px;margin:0 6px;border:solid var(--leise);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+summary:hover,[open]>summary{color:var(--tief)}[open]>summary::after{transform:rotate(45deg);border-color:var(--tief)}
+details>div{max-width:66ch;padding-bottom:26px;color:var(--leise)}
+details p+p,details ul+p{margin-top:12px}
+details ul{display:grid;gap:8px;margin-top:12px;padding-left:20px;list-style:disc}details li::marker{color:var(--orange)}
+details a{color:var(--ink)}
+
+/* Was als Nächstes kommt */
+.bald{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.bald svg{display:block;width:100%}
+.bald p{margin-top:16px;color:var(--leise);font-size:19px}.bald a{color:var(--ink)}
+.weg-linie{fill:none;stroke:#ffe27a;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 14}
+
+/* Wer dahintersteckt */
+.warum{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.warum figure,.warum blockquote{margin:0}
+.warum p{margin-top:18px;font-size:20px;line-height:1.55;color:var(--leise)}
+.warum figcaption{margin-top:22px;color:var(--leise)}.warum figcaption a{color:var(--ink);font-weight:700}
+.warum svg{display:block;width:100%}
+.warum text{font:600 21px InterV,sans-serif;fill:#fff;text-anchor:middle}
+
 /* Installieren */
 .schritte{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,4vw,56px);counter-reset:s}
 .schritte li{counter-increment:s;display:flex;flex-direction:column;align-items:flex-start}
@@ -172,7 +200,7 @@ pre{margin:0 0 14px;overflow-x:auto;font:14.5px/1.7 var(--mono)}
 .kopie button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#fff;color:#241f31;font-size:15px;font-weight:600}.kopie button:hover{background:var(--orange)}
 code{padding:.15em .4em;border-radius:6px;background:color-mix(in srgb,var(--ink) 9%,transparent);font:.88em var(--mono);white-space:nowrap}
 .zahlen{display:flex;gap:10px;margin-top:auto;padding:0;border:0;background:none}
-.zahlen span{display:grid;place-items:center;min-width:92px;height:62px;padding:0 12px;border-radius:14px;background:var(--flach);box-shadow:inset 0 0 0 1px var(--linie);font:700 23px var(--mono)}
+.zahlen span{display:grid;place-items:center;min-width:92px;height:62px;padding:0 12px;border-radius:14px;background:var(--karte);box-shadow:inset 0 0 0 1px var(--linie);font:700 23px var(--mono)}
 .zahlen.gleich span{background:var(--gruen);color:#06210f}
 .mitte{max-width:66ch;margin:clamp(40px,5vw,60px) auto 0;text-align:center;text-wrap:pretty}.mitte+.mitte{margin-top:clamp(40px,5vw,60px)}
 
@@ -187,12 +215,18 @@ footer{background:var(--flach)}
   header{grid-template-columns:minmax(0,1fr);min-height:0;gap:20px;padding-top:100px;padding-bottom:44px}
   .schnee{height:13%}
   #haus{max-height:none;min-height:0}
-  .paar,.alter,.spalten,.schritte{grid-template-columns:minmax(0,1fr)}
+  .paar,.alter,.spalten,.schritte,.fragen,.bald,.warum{grid-template-columns:minmax(0,1fr)}
   .drei{grid-template-columns:minmax(0,1fr)}
+  .fragen>:first-child{position:static}
+  .bald svg,.warum svg{max-width:460px}
   .schau{display:block;min-height:0}
   .offen figure{position:static;width:100%;height:auto;margin-bottom:26px;border-radius:22px}
   #wachstum{max-height:300px}
   .zahlen{margin-top:0}
+}
+@media(min-width:941px) and (max-width:1120px){
+  nav{gap:0 18px}
+  .touchbar button{flex-direction:column;gap:3px;min-height:56px;padding:0 2px;font-size:13px}
 }
 @media(max-width:520px){
   nav{gap:0 14px}nav .knopf{display:none}

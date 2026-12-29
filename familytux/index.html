@@ -17,7 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="stil.css?v=6acb2522e3">
+<link rel="stylesheet" href="stil.css?v=c227258a15">
 <script>
 // Sprache vor dem ersten Zeichnen festlegen, damit nichts umspringt
 { const d = document.documentElement; let l;
@@ -32,6 +32,7 @@
   <a class="weg" href="#zeit"><span lang="de">Bildschirmzeit</span><span lang="en">Screen time</span></a>
   <a class="weg" href="#funktionen"><span lang="de">Funktionen</span><span lang="en">Features</span></a>
   <a class="weg" href="#sicherheit"><span lang="de">Sicherheit</span><span lang="en">Security</span></a>
+  <a class="weg" href="#fragen"><span lang="de">Fragen</span><span lang="en">Questions</span></a>
   <button id="sprache" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button>
   <a class="knopf klein" href="#start"><span lang="de">Installieren</span><span lang="en">Install</span></a>
 </nav>
@@ -224,14 +225,56 @@
       <h3 lang="de">Gut zu wissen</h3><h3 lang="en">Good to know</h3>
       <p lang="de">Wer deinen SSH-Schlüssel und dein Passwort hat, hat die PCs in der Hand. Verschlüssele dein Gerät und sperre deinen Bildschirm. Probier FamilyTux zuerst an einem PC aus, auf den du verzichten kannst.</p>
       <p lang="en">Whoever has your SSH key and your password controls the PCs. Encrypt your device and lock your screen. Try FamilyTux first on a PC you can do without.</p>
-      <p lang="de">Unterstützt werden Fedora, Debian und Ubuntu. Auf echten Geräten erprobt ist bisher Fedora Workstation 45 mit GNOME. Die PCs müssen im selben Netz sein, der Zugriff von unterwegs ist geplant.</p>
-      <p lang="en">Fedora, Debian and Ubuntu are supported. So far, only Fedora Workstation 45 with GNOME has been tested on real devices. The PCs have to be on the same network, access from elsewhere is planned.</p>
+      <p lang="de">Unterstützt werden Fedora, Debian und Ubuntu. Auf echten Geräten erprobt ist bisher Fedora Workstation 45 mit GNOME. Die PCs müssen im selben Netz sein.</p>
+      <p lang="en">Fedora, Debian and Ubuntu are supported. So far, only Fedora Workstation 45 with GNOME has been tested on real devices. The PCs have to be on the same network.</p>
       <a lang="de" href="https://github.com/mordu646/familytux/blob/main/README.de.md#sicherheit">Alles zur Sicherheit</a><a lang="en" href="https://github.com/mordu646/familytux#security">All about security</a>
     </aside>
   </div>
 </section>
 
-<section id="start">
+<section id="fragen">
+  <div class="fragen">
+    <div>
+      <h2 lang="de">Was Eltern zuerst fragen</h2><h2 lang="en">What parents ask first</h2>
+      <p lang="de">Ehrlich beantwortet, auch da, wo FamilyTux an Grenzen stößt.</p>
+      <p lang="en">Honest answers, even where FamilyTux has its limits.</p>
+    </div>
+    <div>
+      <details open>
+        <summary><span lang="de">Kann mein Kind das umgehen?</span><span lang="en">Can my child get around it?</span></summary>
+        <div lang="de"><p>Ja, zum Teil. Die Listen helfen im Alltag, sind aber kein Tresor und ersetzen kein Gespräch.</p><ul><li>Ein VPN, der Tor Browser oder ein ähnlicher Umweg führt an der Webseiten-Liste vorbei. Merkt FamilyTux ein VPN oder Tor, sagt es dir Bescheid. Getarnte Umwege kann es übersehen.</li><li>Ein kopiertes oder umbenanntes Programm erkennt es nicht immer, und manches gesperrte Programm gibt es auch als Webseite.</li><li>Am besten hilft „Neue Programme erst nach deiner Freigabe“: Damit bleibt zu, was später dazukommt.</li></ul><p><a href="https://github.com/mordu646/familytux/blob/main/docs/anleitung.de.md#webseiten-und-programme-sperren">Die ganze Liste in der Anleitung</a></p></div>
+        <div lang="en"><p>Yes, in part. The lists help in everyday life, but they are not a vault and do not replace talking to each other.</p><ul><li>A VPN, the Tor Browser or a similar detour leads past the website list. If FamilyTux notices a VPN or Tor, it tells you. It can miss detours in disguise.</li><li>It does not always recognize a copied or renamed program, and some blocked programs also exist as a website.</li><li>“New programs only after you allow them” helps most: whatever is added later stays closed.</li></ul><p><a href="https://github.com/mordu646/familytux/blob/main/docs/guide.md#blocking-websites-and-programs">The full list in the guide</a></p></div>
+      </details>
+      <details>
+        <summary><span lang="de">Was sehe ich von meinem Kind?</span><span lang="en">What do I see of my child?</span></summary>
+        <div lang="de"><p>Die Restzeit, welche gesperrte Seite oder welches gesperrte Programm es öffnen wollte und was sonst auffällt, etwa ein VPN oder mehrmals eine falsche PIN. Was es sonst besucht oder schreibt, sieht FamilyTux nicht: keine Chats, keine Mails, keine Tasten.</p><p>Den Bildschirm siehst du nur, wenn du ihn selbst öffnest, und das ist dort zu sehen. Dein Kind kann in seinem Fenster nachlesen, was du erfährst.</p></div>
+        <div lang="en"><p>The time left, which blocked site or program it tried to open, and anything else that stands out, such as a VPN or a wrong PIN several times. FamilyTux does not see what else it visits or writes: no chats, no mails, no keys.</p><p>You only see the screen when you open it yourself, and that is visible there. Your child can read in its window what you get to know.</p></div>
+      </details>
+      <details>
+        <summary><span lang="de">Muss mein PC dafür immer an sein?</span><span lang="en">Does my PC have to be on all the time?</span></summary>
+        <div lang="de"><p>Nein. Zeitlimit und Uhrzeiten gelten auch ohne ihn, und mit der PIN kann ein Elternteil direkt am PC des Kindes verlängern.</p><p>Offen sein muss FamilyTux bei dir, damit du auf Bitten antworten und Anrufe annehmen kannst. Nachrichten wie „Ich brauche Hilfe“ warten, bis du es öffnest. Für einen Notfall ist der Knopf deshalb nicht gedacht, da ist das Telefon schneller.</p></div>
+        <div lang="en"><p>No. The time limit and hours apply without it, and a parent can add time right at the child’s PC with the PIN.</p><p>FamilyTux has to be open on your PC so you can answer requests and take calls. Messages such as “I need help” wait until you open it. That is why the button is not meant for an emergency, the phone is faster.</p></div>
+      </details>
+      <details>
+        <summary><span lang="de">Kann ich mich selbst aussperren?</span><span lang="en">Can I lock myself out?</span></summary>
+        <div lang="de"><p>Konten mit Administratorrechten sperrt FamilyTux nie, und ohne ein solches zweites Konto richtet sich die Bildschirmzeit gar nicht erst ein. Klemmt doch einmal etwas, hebt der Not-Aus am PC des Kindes mit dem Passwort eines Administrators alle Sperren auf.</p></div>
+        <div lang="en"><p>FamilyTux never locks accounts with administrator rights, and without such a second account, screen time is not set up in the first place. If something does get stuck, the emergency off on the child’s PC lifts all locks with an administrator’s password.</p></div>
+      </details>
+      <details>
+        <summary><span lang="de">Gilt das auch für Handy und Konsole?</span><span lang="en">Does it cover phones and consoles?</span></summary>
+        <div lang="de"><p>Nein. FamilyTux kümmert sich nur um Linux-PCs, die du eingetragen hast. Handy, Tablet und Konsole sind nicht dabei.</p></div>
+        <div lang="en"><p>No. FamilyTux only looks after Linux PCs that you have added. Phones, tablets and consoles are not covered.</p></div>
+      </details>
+      <details>
+        <summary><span lang="de">Wie werde ich es wieder los?</span><span lang="en">How do I get rid of it again?</span></summary>
+        <div lang="de"><p>Mit einem Klick auf „Entkoppeln“, der andere PC muss dafür an sein. FamilyTux räumt dort seine Bildschirmzeit mit allen Sperren, sein Programm, sein Konto und seinen Schlüssel weg und zeigt dir danach, was entfernt wurde und was blieb. Das Konto und die Dateien deines Kindes bleiben, außer du hakst das Löschen eigens an.</p><p>Danach entfernst du die App auf deinem PC: <code>sudo dnf remove familytux</code></p></div>
+        <div lang="en"><p>With one click on “Unpair”, the other PC has to be on for that. FamilyTux removes its screen time with all locks, its program, its account and its key there, then shows you what was removed and what stayed. Your child’s account and files stay, unless you tick the box to delete them.</p><p>After that, remove the app on your PC: <code>sudo dnf remove familytux</code></p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="flach">
   <div class="kopf">
     <h2 lang="de">In drei Schritten zu Hause</h2><h2 lang="en">Home in three steps</h2>
   </div>
@@ -257,6 +300,47 @@ sudo dnf install familytux</pre><button type="button" id="kopieren"></button></d
   </ol>
   <p class="mitte" lang="de">Erst nur schauen? <code>familytux --demo</code> startet eine Demo mit vier erfundenen PCs. Alles Weitere zeigt die <a href="https://github.com/mordu646/familytux/blob/main/docs/anleitung.de.md">Anleitung für den Einstieg</a>, mit Bildern und ohne Vorkenntnisse.</p>
   <p class="mitte" lang="en">Just looking? <code>familytux --demo</code> starts a demo with four made-up PCs. The <a href="https://github.com/mordu646/familytux/blob/main/docs/guide.md">beginner’s guide</a> shows everything else, with pictures and no previous knowledge.</p>
+</section>
+
+<section id="geplant">
+  <div class="bald">
+    <svg viewBox="0 0 560 300" aria-hidden="true">
+      <path class="schatten" d="M20 270a120 12 0 1 0 240 0a120 12 0 1 0-240 0M400 270a70 9 0 1 0 140 0a70 9 0 1 0-140 0"/>
+      <path d="M52 140H228V258Q228 268 218 268H62Q52 268 52 258Z" fill="url(#wand)"/><path d="M52 140H228V150H52Z" fill="#c64600"/>
+      <path d="M140 44L254 134Q258 142 250 142H30Q22 142 26 134Z" fill="url(#wand)"/>
+      <path d="M72 164h62v44H72zM146 164h62v44h-62zM72 218h62v40H72z" fill="var(--innen)"/><path d="M152 218h50v50h-50z" fill="#8a4b22"/><circle cx="193" cy="244" r="3.500" fill="#f8c53a"/><path d="M116 116l24-22 24 22z" fill="var(--innen)"/>
+      <path class="weg-linie" d="M232 200C290 90 380 80 440 176"/>
+      <circle cx="334" cy="116" r="27" fill="#241f31" stroke="#ffe27a" stroke-width="3"/><path d="M324 114h20v15h-20zM328 114v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#ffe27a" stroke-width="3.500" stroke-linejoin="round"/>
+      <g style="--fell:#4d4369;--fell2:#6d6190"><use href="#tux" x="428" y="146" width="84" height="122"/><path d="M437 195q33 14 66 0l2 12q-35 14-70 0z" fill="#d6336c"/></g>
+      <path d="M506 222h38v44h-38z" fill="#3584e4"/><path d="M506 236h38v5h-38z" fill="#1a5fb4"/><path d="M517 222v-10h16v10" fill="none" stroke="#c9c3d6" stroke-width="4"/>
+    </svg>
+    <div>
+      <h2 lang="de">Als Nächstes: helfen von unterwegs</h2><h2 lang="en">Next up: helping from anywhere</h2>
+      <p lang="de">Heute müssen alle PCs im selben Netz sein. Geplant ist der Zugriff von überall über WireGuard, eine verschlüsselte Verbindung nach Hause. Schlüssel und Adressen richtet FamilyTux dann für dich ein.</p>
+      <p lang="en">Today, all PCs have to be on the same network. The plan is access from anywhere through WireGuard, an encrypted connection to your home. FamilyTux will then set up the keys and addresses for you.</p>
+      <p lang="de">Einen Termin gibt es noch nicht. Fehlt dir etwas anderes? <a href="https://github.com/mordu646/familytux/issues/new/choose">Schreib deinen Wunsch auf GitHub</a>.</p>
+      <p lang="en">There is no date yet. Missing something else? <a href="https://github.com/mordu646/familytux/issues/new/choose">Post your wish on GitHub</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="warum" class="nacht">
+  <div class="warum">
+    <figure>
+      <blockquote>
+        <h2 lang="de">30 Minuten sind nicht gleich 30 Minuten</h2><h2 lang="en">30 minutes are not always 30 minutes</h2>
+        <p lang="de">Ich bin selbst Vater und habe hier schon den einen oder anderen Anfall überstanden, weil die 30 Minuten auf der Uhr meines Kindes anders enden als auf meiner. Dazu das Schreien durch alle Räume, wenn etwas nicht stimmt, das Totsuchen, um Dinge zu sperren, und Installieren und Patchen noch nebenbei.</p>
+        <p lang="en">I am a father myself and have survived a tantrum or two here, because the 30 minutes on my child’s clock end differently than on mine. Add the shouting through all the rooms when something is wrong, the endless searching for ways to block things, and installing and patching on the side.</p>
+        <p lang="de">Darum gibt es FamilyTux: eine Uhr, die für uns beide gilt, und den Rest erledige ich von meinem Platz aus.</p>
+        <p lang="en">That is why FamilyTux exists: one clock that counts for both of us, and I do the rest from my own chair.</p>
+      </blockquote>
+      <figcaption><a href="https://mordulab.bid/">mordu</a><span lang="de">, macht FamilyTux</span><span lang="en">, makes FamilyTux</span></figcaption>
+    </figure>
+    <svg viewBox="0 0 480 290" aria-hidden="true">
+      <g transform="translate(120 128)"><circle r="104" fill="#f5f5f7"/><circle r="104" fill="none" stroke="#ff7800" stroke-width="12"/><path d="M0 0V-62A62 62 0 0 1 0 62Z" fill="#ffb878"/><path d="M0-84v12M84 0h-12M0 84v-12M-84 0h12M42-72.700l-5 8.700M72.700-42l-8.700 5M72.700 42l-8.700-5M42 72.700l-5-8.700M-42 72.700l5-8.700M-72.700 42l8.700-5M-72.700-42l8.700 5M-42-72.700l5 8.700" stroke="#241f31" stroke-width="5" stroke-linecap="round"/><path d="M0 0V58" stroke="#241f31" stroke-width="9" stroke-linecap="round"/><circle r="10" fill="#241f31"/><text y="146" lang="de">meine Uhr</text><text y="146" lang="en">my clock</text></g>
+      <g transform="translate(360 128)"><circle r="104" fill="#f5f5f7"/><circle r="104" fill="none" stroke="#ff7800" stroke-width="12"/><path d="M0 0V-62A62 62 0 0 1 53.700-31Z" fill="#7fd6a4"/><path d="M0-84v12M84 0h-12M0 84v-12M-84 0h12M42-72.700l-5 8.700M72.700-42l-8.700 5M72.700 42l-8.700-5M42 72.700l-5-8.700M-42 72.700l5-8.700M-72.700 42l8.700-5M-72.700-42l8.700 5M-42-72.700l5 8.700" stroke="#241f31" stroke-width="5" stroke-linecap="round"/><path d="M0 0L50-29" stroke="#241f31" stroke-width="9" stroke-linecap="round"/><circle r="10" fill="#241f31"/><text y="146" lang="de">Uhr vom Kind</text><text y="146" lang="en">my child’s clock</text></g>
+    </svg>
+  </div>
 </section>
 
 <section id="dank" class="flach">
