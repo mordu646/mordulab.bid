@@ -11,7 +11,7 @@ for datei in style.css app.js; do
 done
 
 # Dasselbe fuer die Seite von FamilyTux
-cd tux
+cd familytux
 for datei in stil.css haus.js; do
   kennung=$(sha256sum "$datei" | cut -c1-10)
   muster=$(printf '%s' "$datei" | sed 's/\./\\./g')
