@@ -69,10 +69,14 @@ h1{font-size:clamp(54px,7.4vw,104px);line-height:.98;letter-spacing:-.055em;font
 @keyframes strom{0%{stroke-dasharray:0 1;opacity:1}55%{stroke-dasharray:1 1;opacity:1}100%{stroke-dasharray:1 1;opacity:0}}
 .bild{display:none}
 #haus:not([data-tun]) .b-ruhe,#haus[data-tun=updates] .b-updates,#haus[data-tun=anruf] .b-anruf,#haus[data-tun=zeit] .b-zeit,#haus[data-tun=blick] .b-blick,#haus[data-tun=sichern] .b-sichern{display:inline}
+.w,.w-wartet{display:none}
+#haus[data-werk=aus] .w-aus,#haus[data-werk=an] .w-an,#haus[data-werk=laedt] .w-laedt,#haus.wartet .w-wartet{display:inline}
+.w-kachel{fill:#2ec27e}#haus[data-werk=aus] .w-kachel{fill:#e01b24}
 .fuellt{transform-box:fill-box;transform-origin:0 50%;animation:fuellt 1.8s ease-out both}
 @keyframes fuellt{from{transform:scaleX(0)}}
 .klingelt{transform-box:fill-box;transform-origin:50% 50%;animation:klingel .13s 12 alternate}
 @keyframes klingel{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#meldung,.touchbar{position:relative;z-index:3}
 #meldung{display:grid;place-items:center;min-height:3.1em;margin:14px auto 12px;max-width:54ch;font-size:16px;line-height:1.45;text-align:center;text-wrap:balance}
 .touchbar{display:flex;gap:6px;padding:6px;border-radius:14px;background:#0b0a0f;box-shadow:0 0 0 1px #ffffff24}
 .touchbar button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 8px;border:0;border-radius:9px;background:#34303d;color:#fff;font-size:14px;font-weight:500;white-space:nowrap}
