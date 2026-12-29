@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>FamilyTux</title>
+<meta name="claude:search" content="Product homepage for FamilyTux, a GNOME app that looks after a family's Linux PCs and manages children's screen time. An illustrated house with penguins can be clicked to try updates, calls and screen time, an age slider shows who may refuse remote control, and a light switch turns day into night. In German and English.">
+<meta name="description" content="FamilyTux regelt die Bildschirmzeit der Kinder und pflegt die Linux-PCs der ganzen Familie, alles von einem Platz aus. Freie Software für Fedora und GNOME.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://mordulab.bid/familytux/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mordulab.bid/familytux/">
+<meta property="og:title" content="FamilyTux">
+<meta property="og:description" content="Alle Linux-PCs der Familie, von einem Platz aus.">
+<meta property="og:image" content="https://mordulab.bid/familytux/img/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="stil.css?v=9b966c9621">
+<script>
+// Sprache und Licht vor dem ersten Zeichnen festlegen, damit nichts umspringt
+{ const d = document.documentElement; let l, t;
+  try { l = localStorage.getItem('sprache'); t = localStorage.getItem('licht') } catch {}
+  d.lang = l || (/^de/.test(navigator.language) ? 'de' : 'en');
+  d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }
+</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt"><span lang="de">Zum Inhalt</span><span lang="en">Skip to content</span></a>
+<nav>
+  <a class="marke" href="#oben"><img src="img/icon.svg" alt="" width="34" height="34">FamilyTux</a>
+  <a class="weg" href="#zeit"><span lang="de">Bildschirmzeit</span><span lang="en">Screen time</span></a>
+  <a class="weg" href="#funktionen"><span lang="de">Funktionen</span><span lang="en">Features</span></a>
+  <a class="weg" href="#sicherheit"><span lang="de">Sicherheit</span><span lang="en">Security</span></a>
+  <button id="sprache" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button>
+  <button id="licht" type="button" role="switch" aria-checked="false" aria-label="Nacht / Night"><i></i></button>
+  <a class="knopf klein" href="#start"><span lang="de">Installieren</span><span lang="en">Install</span></a>
+</nav>
+
+<main id="inhalt">
+<header id="oben">
+  <canvas id="falter" aria-hidden="true"></canvas>
+  <div class="worte">
+    <h1>FamilyTux</h1>
+    <p class="satz" lang="de">Alle Linux-PCs der Familie, von einem Platz aus.</p>
+    <p class="satz" lang="en">All of the family’s Linux PCs, from one place.</p>
+    <p lang="de">Bildschirmzeit für die Kinder, Updates für alle und schnelle Hilfe, wenn jemand ruft. Eine freie App für GNOME, die über ganz normales SSH arbeitet.</p>
+    <p lang="en">Screen time for the children, updates for everyone and quick help when somebody calls. A free app for GNOME that works over plain SSH.</p>
+    <p class="tasten">
+      <a class="knopf" href="#start"><span lang="de">FamilyTux installieren</span><span lang="en">Install FamilyTux</span></a>
+      <a class="zweit" lang="de" href="https://github.com/mordu646/familytux/blob/main/README.de.md">Auf GitHub ansehen</a>
+      <a class="zweit" lang="en" href="https://github.com/mordu646/familytux">View on GitHub</a>
+    </p>
+  </div>
+  <div class="heim">
+    <svg id="haus" viewBox="0 0 600 610" role="group" aria-label="Haus der Familie / The family’s house">
+      <defs>
+        <symbol id="tux" viewBox="26 44 48 70">
+          <path class="fl" d="M37 68Q25 78 26.500 92Q28 97 32 92L38 82ZM63 68Q75 78 73.500 92Q72 97 68 92L62 82Z" fill="#241f31"/>
+          <path d="M50 46C36 46 34 60 34 72C34 82 28 88 28 98C28 108 38 110 50 110C62 110 72 108 72 98C72 88 66 82 66 72C66 60 64 46 50 46Z" fill="#241f31"/>
+          <path d="M50 46C57 46 62 50 64 57C60 53 55 51 50 51S40 53 36 57C38 50 43 46 50 46Z" fill="#4a4358"/>
+          <path d="M50 66C41 66 38 78 38 90C38 101 43 105 50 105C57 105 62 101 62 90C62 78 59 66 50 66Z" fill="#fff"/>
+          <path d="M50 105C57 105 62 101 62 90C62 82 60.500 74 57 69C59 84 56 98 43 103C45 104.500 47 105 50 105Z" fill="#e3deec"/>
+          <circle cx="44.500" cy="59" r="4.700" fill="#fff"/><circle cx="55.500" cy="59" r="4.700" fill="#fff"/>
+          <circle cx="45.500" cy="59.500" r="2.200" fill="#241f31"/><circle cx="54.500" cy="59.500" r="2.200" fill="#241f31"/>
+          <path d="M44 65Q50 61 56 65Q50 72 44 65Z" fill="#f8c53a"/>
+          <ellipse cx="41" cy="109" rx="9" ry="3.500" fill="#f8c53a"/><ellipse cx="59" cy="109" rx="9" ry="3.500" fill="#f8c53a"/>
+        </symbol>
+        <linearGradient id="wand" x1="0" x2="1"><stop stop-color="#ff8a1f"/><stop offset="1" stop-color="#f26a00"/></linearGradient>
+      </defs>
+      <ellipse class="schatten" cx="306" cy="592" rx="276" ry="14"/>
+      <path d="M428 60h44v90h-44z" fill="#a83b00"/><path d="M422 52h56v14h-56z" fill="#c64600"/>
+      <path d="M66 232H534V578Q534 590 522 590H78Q66 590 66 578Z" fill="url(#wand)"/>
+      <path d="M66 232H534V252H66Z" fill="#c64600"/>
+      <path d="M300 14L578 236Q584 246 572 246H28Q16 246 22 236Z" fill="#c64600"/>
+      <path d="M300 8L578 228Q584 238 572 238H28Q16 238 22 228Z" fill="url(#wand)"/>
+
+      <g class="raum" id="r-platz" data-raum="platz" tabindex="0" role="button">
+        <path class="innen" d="M300 66L484 222H116Z"/>
+        <path class="boden" d="M130 210H470L484 222H116Z"/>
+        <path d="M276 206h122v7H276zM284 213h6v9h-6zM384 213h6v9h-6z" fill="#8a4b22"/>
+        <use href="#tux" class="tux" x="206" y="143" width="54" height="79"/>
+        <path d="M212 175q21 9 42 0l1 8q-22 9-44 0zM246 181l9-2 3 18-9 1z" fill="#d6336c" pointer-events="none"/>
+        <g class="pc" data-x="300" data-y="150" data-b="74" data-h="46"></g>
+      </g>
+      <g class="raum" data-raum="wohn" tabindex="0" role="button">
+        <path class="innen" d="M86 262h206v144H86z"/><path class="boden" d="M86 392h206v14H86z"/>
+        <path d="M106 280h44v32h-44z" fill="#fff"/><path d="M109 283h38v26h-38z" fill="#8fd0f5"/><path d="M109 309l12-14 9 8 7-6 10 12z" fill="#57a86b"/>
+        <path d="M92 350q0-12 12-12h52q12 0 12 12v44H92z" fill="#6f58b8"/><path d="M88 362q0-8 8-8t8 8v32H88zM156 362q0-8 8-8t8 8v32h-16z" fill="#8570cb"/><path d="M104 372h52v22h-52z" fill="#8570cb"/>
+        <use href="#tux" class="tux" x="110" y="326" width="40" height="58"/>
+        <g fill="none" stroke="#c9a227" stroke-width="1.700" pointer-events="none"><circle cx="125.500" cy="338.500" r="4.800"/><circle cx="135" cy="338.500" r="4.800"/></g>
+        <path d="M186 376h96v7h-96zM192 383h6v12h-6zM270 383h6v12h-6z" fill="#8a4b22"/>
+        <g class="pc" data-x="198" data-y="316" data-b="74" data-h="48"></g>
+      </g>
+      <g class="raum" id="r-kind" data-raum="kind" tabindex="0" role="button">
+        <path class="innen" d="M308 262h206v144H308z"/><path class="boden" d="M308 392h206v14H308z"/>
+        <path d="M452 276h46v54h-46z" fill="#26306b"/><path d="M475 284q9 9 6 24h-12q-3-15 6-24z" fill="#fff"/><circle cx="475" cy="297" r="3" fill="#ff7800"/><path d="M471 309h8l-4 10z" fill="#f8c53a"/><circle cx="460" cy="286" r="1.300" fill="#fff"/><circle cx="491" cy="318" r="1.300" fill="#fff"/><circle cx="490" cy="290" r="1.300" fill="#fff"/>
+        <path d="M480 378h16v16h-16z" fill="#e5484d"/><path d="M497 378h14v16h-14z" fill="#3584e4"/><path d="M488 362h16v16h-16z" fill="#f8c53a"/>
+        <use href="#tux" class="tux" x="430" y="348" width="32" height="46"/>
+        <path d="M322 376h96v7h-96zM328 383h6v12h-6zM406 383h6v12h-6z" fill="#8a4b22"/>
+        <g class="pc" data-x="334" data-y="316" data-b="74" data-h="48"></g>
+        <path class="dunkel" d="M308 262h206v144H308z"/>
+        <text class="zzz" x="462" y="350">z z z</text>
+      </g>
+      <g class="raum" data-raum="server" tabindex="0" role="button">
+        <path class="innen" d="M86 422h206v152H86z"/><path class="boden" d="M86 560h206v14H86z"/>
+        <path d="M100 452h72v6h-72zM100 500h72v6h-72z" fill="#8a4b22"/>
+        <path d="M106 432h14v20h-14zM150 484h16v16h-16z" fill="#57a86b"/><path d="M122 436h12v16h-12zM106 480h18v20h-18z" fill="#e8b04a"/><path d="M136 430h12v22h-12zM126 486h14v14h-14z" fill="#d6336c"/>
+        <path d="M104 540h40v22h-40z" fill="#b87333"/><path d="M104 540h40v5h-40z" fill="#d08a48"/>
+        <path d="M196 438h76v124h-76z" fill="#241f31"/><path d="M264 438h8v124h-8z" fill="#17131f"/>
+        <g fill="#3d3548"><path d="M203 446h54v20h-54zM203 471h54v20h-54zM203 496h54v20h-54zM203 521h54v20h-54z"/></g>
+        <g class="led"><circle cx="211" cy="456" r="3"/><circle cx="221" cy="456" r="3"/><circle cx="211" cy="481" r="3"/><circle cx="221" cy="481" r="3"/><circle cx="211" cy="506" r="3"/><circle cx="221" cy="506" r="3"/><circle cx="211" cy="531" r="3"/><circle cx="221" cy="531" r="3"/></g>
+        <g stroke="#6b6179" stroke-width="2"><path d="M232 456h18M232 481h18M232 506h18M232 531h18"/></g>
+      </g>
+      <g class="raum" data-raum="werk" tabindex="0" role="button">
+        <path class="innen" d="M308 422h206v152H308z"/><path class="boden" d="M308 560h206v14H308z"/>
+        <path d="M430 436h72v50h-72z" fill="#c98a55"/><path d="M442 444h6v30h-6z" fill="#8a4b22"/><path d="M436 442h18v9h-18z" fill="#77767b"/><path d="M466 443h5v34h-5z" fill="#e5484d"/><path d="M483 442a8 8 0 1 0 5 0v7h-5zM483 457h5v20h-5z" fill="#77767b"/>
+        <path d="M320 536h182v9H320zM328 545h8v17h-8zM486 545h8v17h-8z" fill="#8a4b22"/>
+        <path d="M440 516h34v20h-34z" fill="#c01c28"/><path d="M450 510h14v6h-14z" fill="none" stroke="#7a1219" stroke-width="3"/>
+        <g class="pc aus" data-x="336" data-y="476" data-b="74" data-h="48"></g>
+      </g>
+      <g id="kabel" fill="none">
+        <path data-z="wohn" d="M337 206V230H300V374H240"/><path data-z="kind" d="M337 206V230H300V374H368"/>
+        <path data-z="server" d="M337 206V230H300V550H272"/><path data-z="werk" d="M337 206V230H300V552H372V536"/>
+      </g>
+    </svg>
+    <p id="meldung" role="status"></p>
+    <div class="touchbar" id="touchbar" role="group" aria-label="Touch Bar"></div>
+  </div>
+  <svg class="schnee" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 96Q220 10 520 70T1040 60T1440 40V220H0Z"/><path class="h2" d="M0 150Q300 80 640 128T1440 104V220H0Z"/></svg>
+</header>
+
+<section id="zeit" class="flach">
+  <div class="kopf">
+    <h2 lang="de">Bildschirmzeit ohne Streit</h2><h2 lang="en">Screen time without the fight</h2>
+    <p lang="de">Das eine Fenster gehört dir, das andere deinem Kind. Probier beide aus: Bitte um mehr Zeit und antworte.</p>
+    <p lang="en">One window is yours, the other is your child’s. Try both: ask for more time, then answer.</p>
+  </div>
+  <div class="paar">
+    <div class="fenster eltern">
+      <div class="titel" lang="de">Dein PC</div><div class="titel" lang="en">Your PC</div>
+      <div class="bitte" id="bitte">
+        <span id="bittetext"></span>
+        <button type="button" id="nein" lang="de">Nein</button><button type="button" class="nein2" lang="en">No</button>
+        <button type="button" class="blau ja" lang="de">Ja</button><button type="button" class="blau ja" lang="en">Yes</button>
+      </div>
+      <div class="karte">
+        <strong id="noch"></strong>
+        <span id="verbraucht" class="leise"></span>
+        <div class="balken"><i id="balken"></i></div>
+        <div class="reihe">
+          <button type="button" data-min="15">+15 Min.</button><button type="button" data-min="30">+30 Min.</button><button type="button" data-min="-15">−15 Min.</button>
+          <button type="button" id="sperre" class="rot"></button>
+        </div>
+      </div>
+    </div>
+    <div class="fenster kind">
+      <div class="titel" lang="de">Meine Zeit</div><div class="titel" lang="en">My time</div>
+      <div class="ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86"/><circle id="ring" cx="100" cy="100" r="86" pathLength="100"/></svg>
+        <div><b id="zahl"></b><span id="zahltext" class="leise"></span></div>
+      </div>
+      <p id="kindtext" role="status"></p>
+      <button type="button" id="frage" class="blau"></button>
+      <svg class="zuschauer" id="zuschauer" viewBox="26 44 48 70" aria-hidden="true"><use href="#tux" x="26" y="44" width="48" height="70"/></svg>
+    </div>
+  </div>
+  <ul class="drei">
+    <li><h3 lang="de">Zählt auch ohne dich</h3><h3 lang="en">Counts without you</h3><p lang="de">Der Dienst Hearthguard von Woitzi läuft auf dem PC des Kindes. Limit und Uhrzeiten gelten, auch wenn dein Gerät aus ist.</p><p lang="en">The Hearthguard service by Woitzi runs on the child’s PC. Limits and hours apply even while your device is off.</p></li>
+    <li><h3 lang="de">Verlängern per PIN</h3><h3 lang="en">More time by PIN</h3><p lang="de">Bist du unterwegs, gibt ein Elternteil direkt am PC des Kindes 15 Minuten dazu.</p><p lang="en">While you are out, a parent can add 15 minutes right at the child’s PC.</p></li>
+    <li><h3 lang="de">Seiten und Programme</h3><h3 lang="en">Sites and programs</h3><p lang="de">Sperre einzelne oder erlaube nur eine Liste. Am PC steht freundlich, wen man fragen kann, und du gibst mit einem Klick frei.</p><p lang="en">Block a few or allow only a list. The PC kindly says who to ask, and you allow things with one click.</p></li>
+  </ul>
+</section>
+
+<section id="funktionen">
+  <div class="kopf">
+    <h2 lang="de">Kümmern, ohne hinzulaufen</h2><h2 lang="en">Look after them from your chair</h2>
+    <p lang="de">Alle Bilder stammen aus der eingebauten Demo mit erfundenen PCs.</p>
+    <p lang="en">All pictures come from the built-in demo with made-up PCs.</p>
+  </div>
+  <div class="schau" id="schau"></div>
+</section>
+
+<section id="alter" class="flach">
+  <div class="alter">
+    <div>
+      <h2 lang="de">Wer darf Nein sagen?</h2><h2 lang="en">Who may say no?</h2>
+      <p lang="de">Je älter, desto mehr zu sagen. Stell ein, wer am anderen PC sitzt, und sieh, was dort gilt, wenn du steuern oder anrufen möchtest.</p>
+      <p lang="en">The older, the more say. Set who sits at the other PC and see what applies there when you want to take control or call.</p>
+      <label for="jahre"><span lang="de">Alter</span><span lang="en">Age</span> <output id="jahrzahl" for="jahre">8</output></label>
+      <input type="range" id="jahre" min="4" max="85" value="8">
+      <div class="stufen" aria-hidden="true"><span lang="de">unter 12</span><span lang="en">under 12</span><span lang="de">12 bis 17</span><span lang="en">12 to 17</span><span lang="de">ab 18</span><span lang="en">18 and over</span></div>
+      <dl id="regeln" aria-live="polite"></dl>
+    </div>
+    <svg id="wachstum" viewBox="0 0 320 380" aria-hidden="true">
+      <ellipse class="schatten" cx="160" cy="358" rx="110" ry="13"/>
+      <g id="wuchs"><use href="#tux" x="-120" y="-350" width="240" height="350"/>
+        <g class="a-muetze"><path d="M-46-342Q0-372 46-342Q52-322 48-312H-48Q-52-322-46-342Z" fill="#3584e4"/><path d="M-54-316H54V-300H-54Z" fill="#1a5fb4"/><circle cx="0" cy="-360" r="13" fill="#f8c53a"/></g>
+        <g class="a-kopfhoerer" fill="none" stroke="#d6336c" stroke-width="11"><path d="M-68-268Q-72-352 0-352T68-268"/><path d="M-70-284v30M70-284v30" stroke-width="24" stroke-linecap="round"/></g>
+        <g class="a-schal" fill="#d6336c"><path d="M-78-232Q0-196 78-232L82-204Q0-166-82-204Z"/><path d="M44-206l34-9 12 74-34 7z"/></g>
+        <g class="a-brille" fill="none" stroke="#c9a227" stroke-width="7"><circle cx="-28" cy="-274" r="27"/><circle cx="28" cy="-274" r="27"/><path d="M-3-278h6"/></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="sicherheit" class="nacht">
+  <div class="kopf">
+    <h2 lang="de">Nichts passiert heimlich</h2><h2 lang="en">Nothing happens in secret</h2>
+    <p lang="de">Wer hilft, wird gesehen. Und was FamilyTux auf den PCs ausführt, steht offen im Quelltext.</p>
+    <p lang="en">Whoever helps can be seen. And everything FamilyTux runs on the PCs is open in the source code.</p>
+  </div>
+  <div class="spalten">
+    <ul>
+      <li lang="de"><b>Immer sichtbar.</b> Schaust du auf einen Bildschirm, leuchtet dort das orange Zeichen von GNOME.</li>
+      <li lang="en"><b>Always visible.</b> While you view a screen, GNOME’s orange sign is lit there.</li>
+      <li lang="de"><b>Liest nicht mit.</b> Texte und Tasten liest FamilyTux nie. Das Kind sieht in seinem Fenster, was gemeldet wird.</li>
+      <li lang="en"><b>Reads nothing.</b> FamilyTux never reads texts or keys. The child’s window says what is reported.</li>
+      <li lang="de"><b>Direkt von PC zu PC.</b> Bild und Ton eines Anrufs laufen nur über eure SSH-Verbindung.</li>
+      <li lang="en"><b>Straight from PC to PC.</b> A call’s picture and sound only travel over your SSH connection.</li>
+      <li lang="de"><b>Sicherungen verschlüsselt.</b> Mit AES-256. Ohne dein Passwort kommt niemand heran, auch du nicht.</li>
+      <li lang="en"><b>Encrypted backups.</b> With AES-256. Without your password nobody gets in, not even you.</li>
+    </ul>
+    <aside>
+      <h3 lang="de">Gut zu wissen</h3><h3 lang="en">Good to know</h3>
+      <p lang="de">Wer deinen SSH-Schlüssel und dein Passwort hat, hat die PCs in der Hand. Verschlüssele dein Gerät und sperre deinen Bildschirm. Probier FamilyTux zuerst an einem PC aus, auf den du verzichten kannst.</p>
+      <p lang="en">Whoever has your SSH key and your password controls the PCs. Encrypt your device and lock your screen. Try FamilyTux first on a PC you can do without.</p>
+      <p lang="de">Unterstützt werden Fedora, Debian und Ubuntu. Auf echten Geräten erprobt ist bisher Fedora Workstation 45 mit GNOME. Die PCs müssen im selben Netz sein, der Zugriff von unterwegs ist geplant.</p>
+      <p lang="en">Fedora, Debian and Ubuntu are supported. So far, only Fedora Workstation 45 with GNOME has been tested on real devices. The PCs have to be on the same network, access from elsewhere is planned.</p>
+      <a lang="de" href="https://github.com/mordu646/familytux/blob/main/README.de.md#sicherheit">Alles zur Sicherheit</a><a lang="en" href="https://github.com/mordu646/familytux#security">All about security</a>
+    </aside>
+  </div>
+</section>
+
+<section id="start">
+  <div class="kopf">
+    <h2 lang="de">In drei Schritten zu Hause</h2><h2 lang="en">Home in three steps</h2>
+  </div>
+  <ol class="schritte">
+    <li>
+      <h3 lang="de">Auf deinem PC installieren</h3><h3 lang="en">Install it on your PC</h3>
+      <p lang="de">Für Fedora 45, im Terminal. Neue Versionen kommen mit den normalen Updates.</p>
+      <p lang="en">For Fedora 45, in the terminal. New versions come with the normal updates.</p>
+      <div class="kopie"><pre id="befehl">sudo dnf copr enable mordu/familytux
+sudo dnf install familytux</pre><button type="button" id="kopieren"></button></div>
+    </li>
+    <li>
+      <h3 lang="de">Den anderen PC einladen</h3><h3 lang="en">Invite the other PC</h3>
+      <p lang="de">FamilyTux macht eine Installationsdatei für genau diesen PC. Bring sie zum Beispiel per USB-Stick hin und öffne sie mit einem Doppelklick.</p>
+      <p lang="en">FamilyTux makes an install file for exactly that PC. Take it there on a USB stick, for example, and double-click it.</p>
+    </li>
+    <li>
+      <h3 lang="de">Zahl vergleichen, fertig</h3><h3 lang="en">Compare the number, done</h3>
+      <p lang="de">Beide PCs zeigen eine Zahl. Ist es dieselbe, bestätigst du sie auf deinem.</p>
+      <p lang="en">Both PCs show a number. If it is the same, confirm it on yours.</p>
+      <button type="button" class="zahlen" id="zahlen"><span>?</span><span>?</span></button>
+    </li>
+  </ol>
+  <p class="mitte" lang="de">Erst nur schauen? <code>familytux --demo</code> startet eine Demo mit vier erfundenen PCs. Alles Weitere zeigt die <a href="https://github.com/mordu646/familytux/blob/main/docs/anleitung.de.md">Anleitung für den Einstieg</a>, mit Bildern und ohne Vorkenntnisse.</p>
+  <p class="mitte" lang="en">Just looking? <code>familytux --demo</code> starts a demo with four made-up PCs. The <a href="https://github.com/mordu646/familytux/blob/main/docs/guide.md">beginner’s guide</a> shows everything else, with pictures and no previous knowledge.</p>
+</section>
+
+<section id="dank" class="flach">
+  <div class="kopf">
+    <h2 lang="de">Freie Software, gemeinsam gebaut</h2><h2 lang="en">Free software, built together</h2>
+  </div>
+  <ul class="drei">
+    <li><h3><a href="https://github.com/Woitzi/hearthguard">Hearthguard</a></h3><p lang="de">Der Dienst für die Bildschirmzeit, von Woitzi. In FamilyTux leicht erweitert.</p><p lang="en">The screen time service, by Woitzi. Slightly extended in FamilyTux.</p></li>
+    <li><h3><a href="https://github.com/mordu646/kleeblatt">Kleeblatt</a></h3><p lang="de">Die Grundlage der App, von mordu: Übersicht, Verbindung und der Kern der Sicherungen.</p><p lang="en">The foundation of the app, by mordu: overview, connection and the core of the backups.</p></li>
+    <li><h3><a href="https://github.com/pacmanics/tuxync">Tuxync</a></h3><p lang="de">Kein Code, aber der Funke für dieses Projekt, von pacmanics.</p><p lang="en">No code, but the spark for this project, by pacmanics.</p></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <div class="eis" id="eis" aria-hidden="true"><svg id="laeufer" viewBox="26 44 48 70"><use href="#tux" x="26" y="44" width="48" height="70"/></svg></div>
+  <div class="fuss">
+    <span>by <a href="https://mordulab.bid/"><b>mordu</b></a> · GPL-3.0</span>
+    <a href="https://github.com/mordu646/familytux">GitHub</a>
+    <a href="https://github.com/mordu646/familytux/issues"><span lang="de">Fehler melden</span><span lang="en">Report a bug</span></a>
+    <a href="https://wiki.mordulab.bid">Wiki</a>
+    <a href="https://buymeacoffee.com/mordu">Buy Me a Coffee</a>
+    <a href="https://mordulab.bid/datenschutz.html"><span lang="de">Datenschutz und Haftung</span><span lang="en">Privacy and liability</span></a>
+  </div>
+</footer>
+<script src="haus.js?v=55a1da7874"></script>
+</body>
+</html>
